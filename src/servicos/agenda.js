@@ -1,13 +1,14 @@
 // Agenda sobre o banco: as regras puras ficam em horarios.js; o trigger do schema é a última barreira.
 import { conflito, invalido } from './erros.js';
 import {
-  DIA, MINUTO, dentroDoPrazo, diaLocal, horariosDoDia, localParaMs, podeRetorno, somarDias,
+  DIA, MINUTO, dentroDoPrazo, diaLocal, gradeDoDia, horariosDoDia, localParaMs, podeRetorno, somarDias,
 } from './horarios.js';
 
 export const COLUNAS_CONSULTA = 'c.id, c.paciente_id, c.tipo, c.modalidade, c.inicio, c.fim, c.situacao, c.link_video';
 
 export const regrasDe = (config, tipo) => ({
   duracao: config[`duracao_${tipo}`], intervalo: config.intervalo_min,
+  inicios: config[`inicios_${tipo}`]?.split(' ').filter(Boolean) ?? [],
   antecedencia_min_horas: config.antecedencia_min_horas, antecedencia_max_dias: config.antecedencia_max_dias,
 });
 
@@ -32,13 +33,18 @@ export function horariosLivres(db, config, { tipo, modalidade, de, dias, agora }
   const hoje = diaLocal(agora);
   const limite = diaLocal(new Date(agora.getTime() + config.antecedencia_max_dias * DIA));
   const ocupados = ocupadosEntre(db, agora.toISOString(), iso(localParaMs(somarDias(limite, 2), '00:00')));
-  const doDia = (dia) => (dia < hoje || dia > limite ? []
-    : horariosDoDia({ dia, modalidade, janelas, ocupados, agora, regras: regrasDe(config, tipo) }));
+  const regras = regrasDe(config, tipo);
+  const doDia = (dia) => (dia < hoje || dia > limite ? { livres: [], ocupados: [] }
+    : gradeDoDia({ dia, modalidade, janelas, ocupados, agora, regras }));
 
-  const lista = Array.from({ length: dias }, (_, i) => somarDias(de, i)).map((dia) => ({ dia, horarios: doDia(dia) }));
+  // Os tomados só fazem sentido na grade fixa, e saem sem dizer se é consulta ou bloqueio.
+  const lista = Array.from({ length: dias }, (_, i) => somarDias(de, i)).map((dia) => {
+    const { livres, ocupados: tomados } = doDia(dia);
+    return { dia, horarios: livres, ocupados: regras.inicios.length ? tomados : [] };
+  });
   let proximo = lista.find((d) => d.horarios.length)?.dia ?? null;
   for (let dia = de < hoje ? hoje : de; !proximo && dia <= limite; dia = somarDias(dia, 1)) {
-    if (doDia(dia).length) proximo = dia;
+    if (doDia(dia).livres.length) proximo = dia;
   }
   return { dias: lista, proximo_dia_livre: proximo };
 }

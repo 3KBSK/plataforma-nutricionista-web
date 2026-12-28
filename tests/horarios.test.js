@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  dentroDoPrazo, diaLocal, diaSemana, horariosDoDia, localParaMs, podeRetorno, seisMesesAntes, somarDias,
+  dentroDoPrazo, diaLocal, diaSemana, gradeDoDia, horariosDoDia, localParaMs, podeRetorno, seisMesesAntes, somarDias,
 } from '../src/servicos/horarios.js';
 
 const agora = new Date('2027-01-04T12:00:00.000Z'); // segunda, 9h em São Paulo
@@ -22,23 +22,36 @@ test('fuso: dia local, conversão e horário de verão antigo', () => {
   assert.equal(somarDias('2026-12-31', 1), '2027-01-01');
 });
 
-test('a cada 15 min, com consulta e intervalo inteiros na janela', () => {
+test('sem grade fixa: a cada 15 min, com a consulta inteira na janela e o intervalo podendo passar', () => {
   const lista = livres();
   assert.equal(lista[0], '2027-01-05T12:00:00.000Z');
   assert.equal(lista[1], '2027-01-05T12:15:00.000Z');
-  assert.equal(lista.at(-1), '2027-01-05T13:45:00.000Z'); // 10h45 + 75 min = 12h
-  assert.equal(lista.length, 8);
+  assert.equal(lista.at(-1), '2027-01-05T14:00:00.000Z'); // 11h + 60 min = 12h; os 15 min vêm depois
+  assert.equal(lista.length, 9);
+});
+
+test('grade fixa: só os inícios do tipo que cabem na janela, e os tomados à parte', () => {
+  const dia = '2027-01-05';
+  const janelas = [{ dia_semana: 2, inicio: '07:00', fim: '21:00', modalidade: 'ambas' }];
+  const base = { dia, modalidade: 'presencial', janelas, agora };
+  const horas = (lista) => lista.map((i) => Number(i.slice(11, 13)) - 3);
+  const ocupados = [{ inicio: localParaMs(dia, '13:00'), fim: localParaMs(dia, '16:00') }]; // primeira consulta com a sala
+  const primeira = { ...regras, duracao: 120, intervalo: 60, inicios: ['07:00', '10:00', '13:00', '16:00', '19:00', '20:00'] };
+  let g = gradeDoDia({ ...base, ocupados, regras: primeira });
+  assert.deepEqual([horas(g.livres), horas(g.ocupados)], [[7, 10, 16, 19], [13]], '19h termina às 21h; 20h não cabe');
+  g = gradeDoDia({ ...base, ocupados, regras: { ...primeira, duracao: 60, inicios: ['07:00', '11:00', '13:00', '15:00', '17:00'] } });
+  assert.deepEqual([horas(g.livres), horas(g.ocupados)], [[7, 11, 17], [13, 15]]);
 });
 
 test('modalidade, dia sem janela e janelas repetidas', () => {
   assert.deepEqual(livres({ janelas: [{ ...manha, modalidade: 'presencial' }] }), []);
   assert.deepEqual(livres({ dia: '2027-01-06' }), []);
-  assert.equal(livres({ janelas: [manha, manha] }).length, 8);
+  assert.equal(livres({ janelas: [manha, manha] }).length, 9);
 });
 
 test('encostar em outra consulta ou bloqueio não é conflito', () => {
   const ocupados = [{ inicio: ms('2027-01-05T13:15:00Z'), fim: ms('2027-01-05T13:45:00Z') }];
-  assert.deepEqual(livres({ ocupados }), ['2027-01-05T12:00:00.000Z', '2027-01-05T13:45:00.000Z']);
+  assert.deepEqual(livres({ ocupados }), ['2027-01-05T12:00:00.000Z', '2027-01-05T13:45:00.000Z', '2027-01-05T14:00:00.000Z']);
 });
 
 test('antecedência mínima e máxima, com o limite exato valendo', () => {

@@ -165,13 +165,21 @@ test('configuração: valores só desde 23/01/2027, teleconsulta, versões e obr
   assert.equal((await a.put(url, { whatsapp: '(11) 90000-0000' })).json.whatsapp, '5511900000000');
   s.relogio.agora = new Date('2027-01-23T02:59:59.000Z'); // 22/01 às 23h59 em São Paulo
   let b = await relogar(s);
-  assert.ok((await b.put(url, { exibir_valores: true, valor_primeira: '250,00' })).json.erro.campos.exibir_valores);
-  s.configurar({ exibir_valores: true, valor_primeira: '250,00' }); // mesmo gravado à força, não aparece
-  assert.deepEqual([(await b.get('/api/config')).json.exibir_valores, (await b.get('/api/config')).json.valor_primeira], [false, undefined]);
+  const pagina = async () => (await s.cliente().get('/')).texto;
+  assert.ok((await b.put(url, { exibir_valores: true, preco_basico: '100,00' })).json.erro.campos.exibir_valores);
+  s.configurar({ exibir_valores: true, preco_basico: '1.250,50' }); // mesmo gravado à força, não aparece
+  assert.equal((await b.get('/api/config')).json.exibir_valores, false);
+  assert.ok(!(await pagina()).includes('1.250'));
+  s.configurar({ modo_demo: true });
+  assert.ok((await pagina()).includes('1.250,50'), 'a demonstração mostra a página como vai ficar');
+  s.configurar({ modo_demo: '' });
   s.configurar({ exibir_valores: '' });
   s.relogio.agora = new Date('2027-01-23T03:00:00.000Z');
   assert.equal((await b.put(url, { exibir_valores: true })).status, 200);
-  assert.equal((await b.get('/api/config')).json.valor_primeira, '250,00');
+  assert.match(await pagina(), /R\$\s1\.250,50\|R\$\s1\.212,99\|R\$\s416,83/, 'cheio, Pix com 3% e 3 parcelas');
+  for (const preco of ['100', 'R$ 100,00', '-1,00']) assert.ok((await b.put(url, { preco_basico: preco })).json.erro.campos.preco_basico, preco);
+  assert.equal((await b.put(url, { inicios_primeira: '13:00, 7h; 10:00 7:00' })).json.inicios_primeira, '07:00 10:00 13:00');
+  assert.ok((await b.put(url, { inicios_primeira: '7:00, 25:00' })).json.erro.campos.inicios_primeira);
 
   assert.deepEqual(Object.keys((await b.put(url, { teleconsulta_ativa: true })).json.erro.campos),
     ['cadastro_enutricionista', 'termo_teleconsulta', 'versao_termo_teleconsulta']);
@@ -219,7 +227,6 @@ test('D10: nascimento impossível tem mensagem própria no site e no painel', as
   const base = { nome: 'Pessoa Exemplo', email: 'p@exemplo.invalid', telefone: '11900000000' };
   for (const [nascimento, esperada] of [
     ['0199-05-10', /antiga demais/], ['2027-02-01', /futuro/], ['1990-02-30', /não existe/], ['', /^Informe a data de nascimento/],
-    ['2015-01-01', /maiores de 18/],
   ]) {
     const site = await c.post('/api/auth/criar-conta', { ...base, nascimento, senha: SENHA, aceite_privacidade: true });
     const painel = await a.post('/api/admin/pacientes', { ...base, nascimento });
@@ -229,4 +236,18 @@ test('D10: nascimento impossível tem mensagem própria no site e no painel', as
     }
   }
   assert.equal((await a.post('/api/admin/pacientes', { ...base, nascimento: '1990-02-28' })).status, 201);
+});
+
+test('idade: o site aceita de 19 a 59 anos; o painel, a partir de 18', async (t) => {
+  const s = await subir(t); // relógio em 04/01/2027
+  const a = await s.admin();
+  const pedir = (nascimento, i) => s.cliente().post('/api/auth/criar-conta', {
+    nome: 'Paciente Exemplo', email: `idade${i}@exemplo.invalid`, telefone: '11900000000', nascimento, senha: SENHA, aceite_privacidade: true });
+  const datas = ['2008-01-05', '2008-01-04', '1967-01-05', '1967-01-04'];
+  const respostas = await Promise.all(datas.map(pedir));
+  assert.deepEqual(respostas.map((r) => r.status), [400, 201, 201, 400]);
+  assert.match(respostas[0].json.erro.campos.nascimento, /19 a 59 anos/);
+  const painel = { nome: 'Paciente Exemplo', email: 'painel@exemplo.invalid', telefone: '11900000000' };
+  assert.match((await a.post('/api/admin/pacientes', { ...painel, nascimento: '2015-01-01' })).json.erro.campos.nascimento, /maiores de 18/);
+  assert.equal((await a.post('/api/admin/pacientes', { ...painel, nascimento: '1950-01-01' })).status, 201);
 });

@@ -15,7 +15,7 @@ export const CONFIG = {
 };
 
 const VIEWS = {
-  'inicio.html': '<!doctype html><html lang="pt-BR"><body><!-- incluir: parciais/topo.html --><p title="{{nome_profissional}}">{{whatsapp}}|{{valor_primeira}}|{{modo_demo}}</p></body></html>',
+  'inicio.html': '<!doctype html><html lang="pt-BR"><body><!-- incluir: parciais/topo.html --><p title="{{nome_profissional}}">{{whatsapp}}|{{preco_basico}}|{{pix_basico}}|{{parcela_basico}}|{{modo_demo}}</p></body></html>',
   'parciais/topo.html': '<header>{{nome_profissional}} <!-- incluir: parciais/crn.html --></header>',
   'parciais/crn.html': 'CRN-{{crn_regiao}}',
   'entrar.html': '<html><body>entrar</body></html>',
@@ -34,6 +34,9 @@ export async function subir(t, opcoes = {}) {
   }
   const relogio = { agora: new Date('2027-01-04T12:00:00.000Z') }; // segunda, 9h em São Paulo
   const db = abrirBanco(':memory:');
+  // Agenda curta e sem grade fixa, para os testes que não tratam dela.
+  db.exec(`UPDATE configuracao SET valor = CASE chave WHEN 'duracao_primeira' THEN '60' WHEN 'duracao_retorno' THEN '45' WHEN 'intervalo_min' THEN '15' ELSE '' END
+    WHERE chave IN ('duracao_primeira', 'duracao_retorno', 'intervalo_min', 'inicios_primeira', 'inicios_retorno')`);
   const logs = [];
   const app = criarApp({
     db, agora: () => new Date(relogio.agora), viewsDir, log: (nivel, dados) => logs.push({ nivel, ...dados }), ...opcoes,

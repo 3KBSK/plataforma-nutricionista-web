@@ -47,6 +47,14 @@ export const dia = regra((v) => (ehDia(v) && v >= '1900-01-01' && v <= '2100-12-
 
 export const hora = padrao(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use o formato 09:00.');
 
+/** Grade de inícios: "7h, 10:00" vira "07:00 10:00", em ordem e sem repetir. */
+export const horasDoDia = regra((v) => {
+  const partes = (typeof v === 'string' ? v.trim() : '').split(/[\s,;]+/).filter(Boolean)
+    .map((h) => /^([01]?\d|2[0-3])(?:h|:([0-5]\d))$/i.exec(h));
+  if (!partes.length || partes.length > 48 || partes.includes(null)) falha('Separe os horários por vírgula, como 07:00, 10:00.');
+  return [...new Set(partes.map(([, h, min = '00']) => `${h.padStart(2, '0')}:${min}`))].sort().join(' ');
+});
+
 /** Instante ISO UTC, normalizado com milissegundos para comparar como texto no banco. */
 export const instante = regra((v) => {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?Z$/.test(v)

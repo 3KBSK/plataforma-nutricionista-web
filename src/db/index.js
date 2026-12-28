@@ -3,6 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const VERSAO_SCHEMA = 1;
+// Chaves criadas depois do primeiro banco: entram vazias em quem já existe, e o painel preenche.
+const CHAVES_NOVAS = ['inicios_primeira', 'inicios_retorno', 'taxa_cancelamento', 'preco_basico', 'preco_intermediario', 'preco_avancado'];
 
 /** Abre o banco e, se estiver vazio, aplica o schema. `:memory:` é aceito. */
 export function abrirBanco(caminho = process.env.DB_PATH || 'data/site.db') {
@@ -18,6 +20,8 @@ export function abrirBanco(caminho = process.env.DB_PATH || 'data/site.db') {
       else if (versao !== VERSAO_SCHEMA) {
         throw new Error(`Banco na versão ${versao}, mas o código espera a versão ${VERSAO_SCHEMA}.`);
       }
+      const incluir = db.prepare("INSERT OR IGNORE INTO configuracao (chave, valor) VALUES (?, '')");
+      for (const chave of CHAVES_NOVAS) incluir.run(chave);
     });
     return db;
   } catch (erro) {

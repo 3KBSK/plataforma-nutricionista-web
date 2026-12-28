@@ -14,7 +14,7 @@ export function rotasPublicas({ db, agora }) {
     const q = validar(req.query, {
       tipo: opcao('primeira', 'retorno').obrigatorio,
       modalidade: opcao('presencial', 'online').obrigatorio,
-      de: dia, dias: inteiroDaQuery(1, 14, 7),
+      de: dia, dias: inteiroDaQuery(1, 28, 7),
     });
     const quando = agora();
     res.json(horariosLivres(db, lerConfiguracao(db), { ...q, de: q.de ?? diaLocal(quando), agora: quando }));

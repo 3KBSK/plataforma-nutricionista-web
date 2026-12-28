@@ -41,28 +41,40 @@ export const diaSemana = (dia) => new Date(`${dia}T00:00:00Z`).getUTCDay();
 /** Início inclusivo e fim exclusivo, em ms: encostar não é sobrepor. */
 export const sobrepoe = (a, b) => a.inicio < b.fim && b.inicio < a.fim;
 
+/** Inícios possíveis de uma janela: os da grade fixa do tipo ou, sem grade, um a cada 15 min. */
+function* iniciosDaJanela(dia, janela, { duracao, inicios = [] }) {
+  const primeiro = localParaMs(dia, janela.inicio);
+  // A consulta precisa caber; a preparação da sala pode passar do fim do atendimento.
+  const ultimo = localParaMs(dia, janela.fim) - duracao * MINUTO;
+  if (inicios.length) yield* inicios.map((h) => localParaMs(dia, h)).filter((i) => i >= primeiro && i <= ultimo);
+  else for (let i = primeiro; i <= ultimo; i += PASSO) yield i;
+}
+
 /**
- * Horários livres de um dia, em ISO UTC.
- * `ocupados`: intervalos { inicio, fim } em ms (consultas já com o intervalo somado, e bloqueios).
- * `regras`: { duracao, intervalo } em minutos; `antecedencia_min_horas`, `antecedencia_max_dias`.
+ * Horários de um dia, em ISO UTC: { livres, ocupados }.
+ * `ocupados` (entrada): intervalos { inicio, fim } em ms (consultas já com o intervalo somado, e bloqueios).
+ * `regras`: { duracao, intervalo } em minutos; `inicios` ("07:00") da grade fixa; `antecedencia_min_horas`, `antecedencia_max_dias`.
  */
-export function horariosDoDia({ dia, modalidade, janelas, ocupados, agora, regras }) {
+export function gradeDoDia({ dia, modalidade, janelas, ocupados, agora, regras }) {
   const minimo = agora.getTime() + regras.antecedencia_min_horas * HORA;
   const maximo = agora.getTime() + regras.antecedencia_max_dias * DIA;
   const total = (regras.duracao + regras.intervalo) * MINUTO;
   const livres = new Set();
+  const tomados = new Set();
   for (const janela of janelas) {
     if (janela.dia_semana !== diaSemana(dia)) continue;
     if (janela.modalidade !== 'ambas' && janela.modalidade !== modalidade) continue;
-    const fimJanela = localParaMs(dia, janela.fim);
-    for (let inicio = localParaMs(dia, janela.inicio); inicio + total <= fimJanela; inicio += PASSO) {
+    for (const inicio of iniciosDaJanela(dia, janela, regras)) {
       if (inicio < minimo || inicio > maximo) continue;
       const pedido = { inicio, fim: inicio + total };
-      if (!ocupados.some((o) => sobrepoe(pedido, o))) livres.add(inicio);
+      (ocupados.some((o) => sobrepoe(pedido, o)) ? tomados : livres).add(inicio);
     }
   }
-  return [...livres].sort((a, b) => a - b).map((ms) => new Date(ms).toISOString());
+  const emIso = (lista) => [...lista].sort((a, b) => a - b).map((ms) => new Date(ms).toISOString());
+  return { livres: emIso(livres), ocupados: emIso(tomados) };
 }
+
+export const horariosDoDia = (pedido) => gradeDoDia(pedido).livres;
 
 /** Exatamente no limite ainda vale. */
 export const dentroDoPrazo = (inicioIso, agora, horas) =>

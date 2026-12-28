@@ -1,6 +1,6 @@
 // Dados do consultório: guardados como texto (chave/valor), usados com tipo.
 import {
-  booleano, email, inteiro, padrao, telefone, texto, urlHttps, validar,
+  booleano, email, horasDoDia, inteiro, padrao, telefone, texto, urlHttps, validar,
 } from './validar.js';
 import { invalido } from './erros.js';
 import { diaLocal } from './horarios.js';
@@ -15,6 +15,7 @@ const NUMEROS = {
   cancelamento_horas: inteiro(0, 720).obrigatorio, prazo_plano_dias: inteiro(1, 60),
 };
 const BOOLEANOS = { teleconsulta_ativa: booleano, cadastro_enutricionista: booleano, exibir_valores: booleano };
+const PRECO = padrao(/^(\d{1,5}|\d{1,2}\.\d{3}),\d{2}$/, 'Use o formato 259,90.');
 const TEXTOS = {
   nome_profissional: texto(200), crn_regiao: padrao(/^\d{1,2}$/, 'Informe só o número da região.'),
   crn_numero: padrao(/^[\dA-Za-z./-]{1,20}$/, 'Informe o número do registro.'),
@@ -24,9 +25,10 @@ const TEXTOS = {
   link_mapa: urlHttps(1000), horario_atendimento: texto(500), instagram: urlHttps(),
   dominio: padrao(/^[a-z0-9.-]{3,253}$/, 'Informe só o domínio, como exemplo.com.br.'),
   foto_perfil: padrao(/^\/assets\/[\w/-]+\.(jpe?g|png|webp|avif)$/i, 'Use um arquivo da pasta /assets/.'),
-  biografia: texto(5000), formacao: texto(3000), especialidade_registrada: texto(200), publicos_atendidos: texto(2000),
+  biografia: texto(5000), formacao: texto(3000), especialidade_registrada: texto(200),
   termo_teleconsulta: texto(50_000), versao_termo_teleconsulta: texto(40), ferramenta_video: texto(100),
-  valor_primeira: texto(40), valor_retorno: texto(40), convenios: texto(1000), cpf_cnpj: texto(20),
+  inicios_primeira: horasDoDia, inicios_retorno: horasDoDia, taxa_cancelamento: texto(60),
+  preco_basico: PRECO, preco_intermediario: PRECO, preco_avancado: PRECO, convenios: texto(1000), cpf_cnpj: texto(20),
   texto_privacidade: texto(50_000), versao_privacidade: texto(40).obrigatorio, texto_termos: texto(50_000),
 };
 const ESQUEMA = { ...TEXTOS, ...NUMEROS, ...BOOLEANOS };
@@ -57,7 +59,30 @@ export const faltando = (config) => Object.keys(OBRIGATORIAS).filter((chave) => 
 export const crn = (config) =>
   (config.crn_regiao && config.crn_numero ? `CRN-${config.crn_regiao} ${config.crn_numero}` : '');
 
-const podeExibirValores = (config, agora) => config.exibir_valores && diaLocal(agora) >= VALORES_LIBERADOS_EM;
+// A demonstração mostra os valores antes da data para a profissional conferir a página: ela não abre em produção.
+const podeExibirValores = (config, agora) =>
+  config.exibir_valores && (config.modo_demo || diaLocal(agora) >= VALORES_LIBERADOS_EM);
+
+/** Desconto no Pix (%) e parcelas sem juros de cada plano de acompanhamento. */
+const PAGAMENTO = { basico: { pix: 3, vezes: 3 }, intermediario: { pix: 5, vezes: 5 }, avancado: { pix: 10, vezes: 10 } };
+const reais = (centavos) => (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+/** preco_, pix_ e parcela_ de cada plano, já escritos em reais; vazios enquanto não puderem aparecer. */
+function precosDosPlanos(config, exibir) {
+  const saida = {};
+  for (const [plano, { pix, vezes }] of Object.entries(PAGAMENTO)) {
+    const centavos = exibir ? Number((config[`preco_${plano}`] ?? '').replace(/\D/g, '')) : 0;
+    saida[`preco_${plano}`] = centavos ? reais(centavos) : '';
+    saida[`pix_${plano}`] = centavos ? reais(Math.round(centavos * (100 - pix) / 100)) : '';
+    saida[`parcela_${plano}`] = centavos ? reais(Math.round(centavos / vezes)) : '';
+  }
+  return saida;
+}
+
+function porExtenso(minutos) {
+  const [h, min] = [Math.floor(minutos / 60), minutos % 60];
+  return [h && `${h} ${h === 1 ? 'hora' : 'horas'}`, min && `${min} minutos`].filter(Boolean).join(' e ');
+}
 
 /** Configuração para as páginas: igual à do painel, sem valores enquanto não puderem aparecer. */
 export function configuracaoDasPaginas(config, agora) {
@@ -65,25 +90,25 @@ export function configuracaoDasPaginas(config, agora) {
   return {
     ...config,
     exibir_valores: exibir,
-    valor_primeira: exibir ? config.valor_primeira : '',
-    valor_retorno: exibir ? config.valor_retorno : '',
+    ...precosDosPlanos(config, exibir),
+    tempo_primeira: porExtenso(config.duracao_primeira),
+    tempo_retorno: porExtenso(config.duracao_retorno),
+    prazo_plano: config.prazo_plano_dias === 5 ? '1 semana' : config.prazo_plano_dias ? `${config.prazo_plano_dias} dias úteis` : '',
   };
 }
 
 export function configuracaoPublica(config, agora) {
-  const exibir = podeExibirValores(config, agora);
-  const publica = { exibir_valores: exibir };
+  const publica = { exibir_valores: podeExibirValores(config, agora) };
   for (const chave of ['nome_profissional', 'crn_regiao', 'crn_numero', 'whatsapp', 'cidade', 'teleconsulta_ativa',
     'cancelamento_horas', 'duracao_primeira', 'duracao_retorno', 'versao_privacidade', 'versao_termo_teleconsulta']) {
     publica[chave] = config[chave];
   }
-  if (exibir) Object.assign(publica, { valor_primeira: config.valor_primeira, valor_retorno: config.valor_retorno });
   return publica;
 }
 
 export function configuracaoDoPainel(config) {
-  const { modo_demo, ...resto } = config;
-  return resto;
+  // Só o que o painel grava: banco antigo pode ter chaves que saíram do site.
+  return Object.fromEntries(Object.keys(ESQUEMA).filter((c) => c in config).map((c) => [c, config[c]]));
 }
 
 /** Valida e grava só as chaves enviadas. Chamar dentro de transação. */

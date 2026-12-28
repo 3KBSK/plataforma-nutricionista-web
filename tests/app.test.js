@@ -15,11 +15,11 @@ test('páginas: inclusão, escape, marcador, blocos vazios e saída da pasta', a
   assert.match(r.texto, /<html data-config-vazias="[^"]*\bnome_profissional\b[^"]*\bmodo_demo\b[^"]*"/);
   assert.ok(!r.texto.includes('[modo_demo]'));
 
-  s.configurar({ ...CONFIG, whatsapp: "'$&{{crn_regiao}}<script>", valor_primeira: 'R$ 1' });
+  s.configurar({ ...CONFIG, whatsapp: "'$&{{crn_regiao}}<script>", preco_basico: '1,00' });
   r = await c.get('/');
   assert.match(r.texto, /<header>Nutricionista &lt;Exemplo&gt; &amp; &quot;Cia&quot; CRN-3<\/header>/);
   assert.ok(r.texto.includes('&#39;$&amp;{{crn_regiao}}&lt;script&gt;'), 'valor não é reinterpretado como template');
-  assert.ok(!r.texto.includes('R$ 1'), 'valor não aparece com exibir_valores desligado');
+  assert.ok(!/R\$\s1/.test(r.texto), 'valor não aparece com exibir_valores desligado');
   assert.doesNotMatch(r.texto, /data-config-vazias="[^"]*nome_profissional/);
 
   r = await c.get('/sobre');

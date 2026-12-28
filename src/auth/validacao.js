@@ -36,7 +36,8 @@ export function validarCadastro(corpo, agora) {
   if (!/^(55)?[1-9]\d{9,10}$/.test(telefone)) campos.telefone = 'Informe o telefone com DDD.';
   const nascimento = texto('nascimento');
   const problemaNascimento = problemaNoNascimento(nascimento, agora,
-    'O cadastro pelo site é para maiores de 18 anos. Para menores, o responsável deve falar com o consultório.');
+    'O cadastro pelo site é para pessoas de 19 a 59 anos. Se o paciente for mais novo, o responsável deve falar com o consultório antes de marcar.',
+    { min: 19, max: 59 });
   if (problemaNascimento) campos.nascimento = problemaNascimento;
   const problema = problemaNaSenha(c.senha);
   if (problema) campos.senha = problema;
@@ -48,14 +49,14 @@ export function validarCadastro(corpo, agora) {
 }
 
 /** Mensagem para a data de nascimento recusada, ou null. Usada no cadastro pelo site e no do painel. */
-export function problemaNoNascimento(nascimento, agora, menorDeIdade) {
+export function problemaNoNascimento(nascimento, agora, foraDaIdade, { min = 18, max = 130 } = {}) {
   if (!nascimento) return 'Informe a data de nascimento.';
   const data = new Date(`${nascimento}T00:00:00.000Z`);
   if (Number.isNaN(+data) || data.toISOString().slice(0, 10) !== nascimento) return 'Essa data não existe. Confira dia, mês e ano.';
   const idade = idadeEm(nascimento, agora);
   if (idade === null) return 'Essa data está no futuro. Confira o ano de nascimento.';
   if (idade > 130) return 'Confira o ano de nascimento: essa data é antiga demais.';
-  return idade < 18 ? menorDeIdade : null;
+  return idade < min || idade > max ? foraDaIdade : null;
 }
 
 /** Idade completa no fuso de São Paulo, ou null se a data for inválida ou futura. */

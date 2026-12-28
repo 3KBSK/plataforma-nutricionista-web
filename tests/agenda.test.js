@@ -20,18 +20,36 @@ test('horários públicos: vazio sem grade, sem ocupados, próximo dia livre e q
   s.consultaPronta(p.id, TER9);
   s.db.prepare('INSERT INTO bloqueios (inicio, fim) VALUES (?, ?)').run('2027-01-06T03:00:00.000Z', '2027-01-07T03:00:00.000Z');
   r = await buscar('&de=2027-01-04&dias=3');
-  assert.deepEqual(r.json.dias.map((d) => d.horarios.length), [0, 3, 0]); // hoje sem antecedência; terça parcial; quarta bloqueada
+  assert.deepEqual(r.json.dias.map((d) => d.horarios.length), [0, 4, 0]); // hoje sem antecedência; terça parcial; quarta bloqueada
   assert.equal(r.json.dias[1].horarios[0], '2027-01-05T13:15:00.000Z');
   assert.equal(r.json.proximo_dia_livre, '2027-01-05');
   assert.equal((await buscar('&de=2027-01-06&dias=1')).json.proximo_dia_livre, '2027-01-11');
   assert.equal((await buscar('&de=2026-01-01&dias=1')).json.proximo_dia_livre, '2027-01-05');
   assert.ok(!r.texto.includes('Paciente'));
 
-  for (const q of ['&dias=15', '&dias=0', '&de=2027-02-30', '&dias=1&dias=2', '&outro=1']) {
+  for (const q of ['&dias=29', '&dias=0', '&de=2027-02-30', '&dias=1&dias=2', '&outro=1']) {
     assert.equal((await buscar(q)).status, 400, q);
   }
   r = await c.get('/api/horarios?tipo=primeira&modalidade=online');
   assert.equal(r.json.proximo_dia_livre, null, 'teleconsulta desligada não oferece horário');
+});
+
+test('grade fixa: ocupados aparecem sem dizer de quem, e fora dela não se marca', async (t) => {
+  const s = await subir(t);
+  s.db.exec("INSERT INTO disponibilidade (dia_semana, inicio, fim, modalidade) VALUES (2, '07:00', '21:00', 'presencial')");
+  s.configurar({ duracao_primeira: 120, duracao_retorno: 60, intervalo_min: 60, inicios_primeira: '07:00 10:00 13:00 16:00', inicios_retorno: '07:00 09:00 11:00 13:00 15:00 17:00' });
+  const [p, outro] = [await s.paciente(), await s.paciente()];
+  assert.equal((await p.post(URL, primeira('2027-01-05T14:00:00.000Z'))).status, 400, '11h não está na grade');
+  assert.equal((await p.post(URL, primeira('2027-01-05T13:00:00.000Z'))).status, 201);
+  const terca = async (tipo) => (await s.cliente().get(`/api/horarios?tipo=${tipo}&modalidade=presencial&de=2027-01-05&dias=1`)).json.dias[0];
+  const horas = (lista) => lista.map((i) => Number(i.slice(11, 13)) - 3);
+  let d = await terca('primeira');
+  assert.deepEqual([horas(d.horarios), horas(d.ocupados)], [[7, 13, 16], [10]]);
+  assert.deepEqual(Object.keys(d), ['dia', 'horarios', 'ocupados']);
+  assert.ok(d.ocupados.every((o) => typeof o === 'string'));
+  d = await terca('retorno');
+  assert.deepEqual([horas(d.horarios), horas(d.ocupados)], [[7, 13, 15, 17], [9, 11]]);
+  assert.equal((await outro.post(URL, primeira('2027-01-05T13:00:00.000Z'))).codigo, 'horario_ocupado');
 });
 
 test('agendar: confirma, uma futura por pessoa, fora da grade e antecedência', async (t) => {
