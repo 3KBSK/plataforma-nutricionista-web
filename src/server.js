@@ -16,6 +16,13 @@ export function lerAmbiente(env) {
   if (producao && !env.CHAVE_SEGREDOS) {
     problemas.push('CHAVE_SEGREDOS: gere com node -e "console.log(crypto.randomBytes(32).toString(\'hex\'))" e guarde fora do servidor');
   }
+  if (!producao && origem?.startsWith('https://')) {
+    problemas.push('NODE_ENV: com URL_SITE em https, use NODE_ENV=production. Sem isso o site roda sem cookie seguro e com chave de teste');
+  }
+  const [chaveSite, segredo] = [env.TURNSTILE_CHAVE_SITE?.trim(), env.TURNSTILE_SEGREDO?.trim()];
+  if (Boolean(chaveSite) !== Boolean(segredo)) {
+    problemas.push('TURNSTILE_CHAVE_SITE e TURNSTILE_SEGREDO: preencha as duas ou nenhuma');
+  }
   const porta = Number(env.PORT || 3000);
   if (!Number.isInteger(porta) || porta < 0 || porta > 65535) problemas.push('PORT: use um número de porta válido');
 
@@ -27,7 +34,7 @@ export function lerAmbiente(env) {
     else problemas.push('CONFIAR_PROXY: use a quantidade de proxies (1) ou os endereços IP deles');
   }
   return {
-    producao, origem, porta, confiarProxy, problemas,
+    producao, origem, porta, confiarProxy, problemas, captcha: chaveSite && segredo ? { chaveSite, segredo } : undefined,
     soConfiguracao: env.MODO_CONFIGURACAO === 'true', host: env.HOST || (producao ? undefined : '127.0.0.1'),
   };
 }
@@ -82,6 +89,9 @@ function iniciar() {
         return recusar([erro.code === 'EADDRINUSE' ? `a porta ${ambiente.porta} já está em uso: troque PORT` : erro.message]);
       }
       console.log(`Site no ar em ${ambiente.origem ?? `http://localhost:${servidor.address().port}`}`);
+      if (ambiente.producao && !ambiente.captcha) {
+        console.warn('Aviso: sem verificação contra robô no login e no cadastro. Defina TURNSTILE_CHAVE_SITE e TURNSTILE_SEGREDO.');
+      }
       if (ambiente.soConfiguracao) console.log('Modo de configuração: só o painel está aberto. Entre em /painel/configuracao.');
       else if (pendencias.length && !lerConfiguracao(db).modo_demo) {
         console.log(`Antes de publicar, falta:\n${pendencias.map((i) => `  - ${i}`).join('\n')}`);

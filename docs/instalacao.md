@@ -32,6 +32,7 @@ O site não abre em produção enquanto faltar:
 
 Também é preciso, e o site não tem como conferir sozinho:
 
+- ligar a verificação contra robô: crie um widget em dash.cloudflare.com > Turnstile com o domínio do site e preencha `TURNSTILE_CHAVE_SITE` e `TURNSTILE_SEGREDO` (sem elas o site abre, com um aviso no terminal). Cite a Cloudflare no texto de privacidade;
 - revisar de fato os textos de privacidade e termos (ele só confere que não estão vazios);
 - para teleconsulta, ter o cadastro no e-Nutricionista e colar o termo oficial da Res. CFN 760/2023;
 - valores da consulta só podem aparecer a partir de 23/01/2027; antes disso o painel recusa.

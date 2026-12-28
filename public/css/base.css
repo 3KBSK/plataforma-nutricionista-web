@@ -54,6 +54,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; box-shadow: none; }
 .utensilio-vazio { fill: none; }
 
 /* Dado que a dona ainda não informou: o servidor lista as chaves vazias em <html>. */
+[data-config-vazias~="captcha_chave"] [data-config~="captcha_chave"],
 [data-config-vazias~="whatsapp"] [data-config~="whatsapp"],
 [data-config-vazias~="telefone"] [data-config~="telefone"],
 [data-config-vazias~="email_contato"] [data-config~="email_contato"],

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { criarAuth } from '../src/auth/index.js';
 import { rotasAdmin } from '../src/rotas/admin.js';
 import { rotasPaciente } from '../src/rotas/paciente.js';
-import { pendenciasDoBanco } from '../src/server.js';
+import { lerAmbiente, pendenciasDoBanco } from '../src/server.js';
 import { CONFIG, SENHA, subir } from './apoio.js';
 
 const cadastro = (extra) => ({
@@ -121,4 +121,64 @@ test('a nutricionista só recebe respostas enviadas: rascunho e reabertura não 
   assert.ok(!r.texto.includes('nao-enviado'));
   assert.equal(r.json.pre_consulta.respostas.alergias, 'camarao', 'o que já foi enviado continua à vista');
   assert.equal((await p.get('/api/paciente/pre-consulta')).json.respostas.motivo, 'nao-enviado');
+});
+
+test('captcha: sem ficha válida não há login nem cadastro, e falha do serviço fecha a porta', async (t) => {
+  let responder = () => ({ success: true });
+  const enviados = [];
+  const buscar = async (url, { body }) => { enviados.push([url, body.get('secret'), body.get('response')]); return { json: async () => responder() }; };
+  const s = await subir(t, { captcha: { chaveSite: 'chave-publica', segredo: 'segredo-do-servidor', buscar } });
+  const c = s.cliente();
+  const entrar = (extra) => c.post('/api/auth/entrar', { email: 'novo@exemplo.invalid', senha: SENHA, ...extra });
+
+  for (const captcha of [undefined, '', 7, { a: 1 }, 'x'.repeat(2049)]) {
+    assert.equal((await c.post('/api/auth/criar-conta', cadastro({ captcha }))).codigo, 'captcha_recusado');
+    assert.equal((await entrar({ captcha })).codigo, 'captcha_recusado');
+  }
+  assert.equal(enviados.length, 0, 'ficha malformada nem sai do servidor');
+  assert.equal(s.db.prepare('SELECT count(*) AS n FROM tentativas').get().n, 0, 'robô não gasta as tentativas da conta');
+
+  assert.equal((await c.post('/api/auth/criar-conta', cadastro({ captcha: 'boa' }))).status, 201);
+  assert.equal((await entrar({ captcha: 'boa' })).status, 200);
+  assert.deepEqual(enviados[0], ['https://challenges.cloudflare.com/turnstile/v0/siteverify', 'segredo-do-servidor', 'boa']);
+
+  responder = () => ({ success: false, 'error-codes': ['timeout-or-duplicate'] });
+  assert.equal((await entrar({ captcha: 'usada' })).status, 400);
+  responder = () => ({ success: false, 'error-codes': ['invalid-input-secret'] });
+  assert.equal((await entrar({ captcha: 'boa' })).status, 503);
+  responder = () => { throw new Error('sem rede'); };
+  assert.equal((await entrar({ captcha: 'boa' })).status, 503);
+
+  const csp = async (url) => (await c.get(url)).cabecalhos.get('content-security-policy');
+  assert.match(await csp('/entrar'), /script-src 'self' https:\/\/challenges\.cloudflare\.com;/);
+  for (const url of ['/', '/minha-area', '/painel', '/api/auth/eu']) assert.ok(!(await csp(url)).includes('cloudflare'), url);
+  assert.ok(!(await c.get('/')).texto.includes('segredo-do-servidor'));
+});
+
+test('ritmo: a API tem teto por IP, e o paciente tem teto de escrita e de agendamento', async (t) => {
+  const s = await subir(t);
+  const [p, outro] = [await s.paciente(), await s.paciente()];
+  const passar = (minutos) => { s.relogio.agora = new Date(+s.relogio.agora + minutos * 60_000); };
+  for (let i = 0; i < 20; i += 1) assert.equal((await p.post('/api/paciente/consultas')).status, 400);
+  const r = await p.post('/api/paciente/consultas/1/cancelar');
+  assert.equal(r.status, 429);
+  assert.ok(Number(r.cabecalhos.get('retry-after')) > 0);
+  assert.equal((await outro.post('/api/paciente/consultas')).status, 400, 'o limite é de cada pessoa');
+  passar(2);
+  for (let i = 0; i < 60; i += 1) assert.equal((await p.put('/api/paciente/conta', {})).status, 200);
+  assert.equal((await p.put('/api/paciente/conta', {})).status, 429);
+  assert.equal((await p.get('/api/paciente/conta')).status, 200, 'ler continua liberado');
+  passar(2);
+  const c = s.cliente();
+  for (let i = 0; i < 300; i += 1) assert.equal((await c.get('/api/config')).status, 200);
+  assert.equal((await c.get('/api/config')).status, 429);
+  passar(2);
+  assert.equal((await c.get('/api/config')).status, 200);
+});
+
+test('ambiente: captcha pela metade e https sem produção são recusados', () => {
+  assert.match(lerAmbiente({ TURNSTILE_CHAVE_SITE: 'a' }).problemas.join(), /TURNSTILE_SEGREDO/);
+  assert.deepEqual(lerAmbiente({ TURNSTILE_CHAVE_SITE: 'a', TURNSTILE_SEGREDO: 'b' }).captcha, { chaveSite: 'a', segredo: 'b' });
+  assert.match(lerAmbiente({ URL_SITE: 'https://exemplo.invalid' }).problemas.join(), /NODE_ENV/);
+  assert.deepEqual(lerAmbiente({}).problemas, []);
 });

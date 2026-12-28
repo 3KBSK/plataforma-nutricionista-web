@@ -79,6 +79,7 @@ Os dados do consultório ficam em Painel > Configuração. As variáveis do serv
 - `DB_PATH`: arquivo do banco, em disco persistente (padrão `data/site.db`).
 - `BACKUP_DIR`: pasta das cópias feitas por `npm run backup`.
 - `CONFIAR_PROXY`: quantidade de proxies na frente do site.
+- `TURNSTILE_CHAVE_SITE` e `TURNSTILE_SEGREDO`: verificação contra robô no login e no cadastro (Cloudflare Turnstile).
 
 O passo a passo para publicar está em [docs/instalacao.md](docs/instalacao.md). A hospedagem precisa de HTTPS e disco persistente.
 

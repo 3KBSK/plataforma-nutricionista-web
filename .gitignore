@@ -1,8 +1,12 @@
 node_modules/
 data/
 backups/
-.env
+.env*
+!.env.example
+*.pem
+*.key
 *.db
 *.db-wal
 *.db-shm
+*.db.parcial
 *.log

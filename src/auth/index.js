@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import { transacao } from '../db/index.js';
+import { ErroApi } from '../servicos/erros.js';
+import { criarCaptcha } from './captcha.js';
 import { criarLimitador } from './limitador.js';
 import { conferirSenha, gerarHash, problemaNaSenha } from './senha.js';
 import { criarSessoes, lerCookie, novoToken, resumo } from './sessao.js';
@@ -11,14 +13,15 @@ const VALIDADE_LINK = { ativacao: 72 * 3_600_000, nova_senha: 3_600_000 };
 const DIA = 24 * 60;
 
 /**
- * opcoes: { agora = () => new Date(), producao, chaveSegredos }.
+ * opcoes: { agora = () => new Date(), producao, chaveSegredos, captcha, log }.
  * Montar com app.use(auth.carregarSessao) e app.use('/api/auth', auth.rotas).
  * A verificação de Origin e Content-Type fica no app, para toda a API.
  */
-export function criarAuth(db, { agora = () => new Date(), producao = process.env.NODE_ENV === 'production', chaveSegredos } = {}) {
+export function criarAuth(db, { agora = () => new Date(), producao = process.env.NODE_ENV === 'production', chaveSegredos, captcha, log } = {}) {
   const chave = lerChave({ producao, valor: chaveSegredos });
   const sessoes = criarSessoes(db, { agora, producao });
   const limitador = criarLimitador(db, agora);
+  const conferirCaptcha = criarCaptcha({ ...captcha, log });
   const chaveDispositivo = createHmac('sha256', chave.bytes).update('dispositivo').digest();
 
   const porEmail = db.prepare('SELECT id, nome, email, papel, situacao, senha_hash FROM usuarios WHERE email = ?');
@@ -85,8 +88,10 @@ export function criarAuth(db, { agora = () => new Date(), producao = process.env
   rotas.get('/eu', (req, res) => res.json({ usuario: req.usuario }));
 
   rotas.post('/criar-conta', async (req, res) => {
-    const { dados, campos } = validarCadastro(req.body, agora());
+    const { captcha: ficha, ...corpo } = req.body ?? {};
+    const { dados, campos } = validarCadastro(corpo, agora());
     if (campos) return falhar(res, 400, 'dados_invalidos', 'Confira os campos indicados.', campos);
+    await conferirCaptcha(ficha);
     if (bloqueado(res, [regraIp(req, 'criar', 10, 60)])) return;
     const senhaHash = await gerarHash(dados.senha); // antes de saber se o e-mail existe: tempo igual nos dois casos
     const instante = agora().toISOString();
@@ -109,10 +114,12 @@ export function criarAuth(db, { agora = () => new Date(), producao = process.env
   });
 
   rotas.post('/entrar', async (req, res) => {
-    const campos = validarCampos(req.body, { email: 'texto', senha: 'texto' });
+    const { captcha: ficha, ...corpo } = req.body ?? {};
+    const campos = validarCampos(corpo, { email: 'texto', senha: 'texto' });
     if (campos) return falhar(res, 400, 'dados_invalidos', 'Informe e-mail e senha.', campos);
-    const email = req.body.email.trim().toLowerCase();
-    const { senha } = req.body;
+    await conferirCaptcha(ficha); // antes do limite: robô não gasta as tentativas da conta alheia
+    const email = corpo.email.trim().toLowerCase();
+    const { senha } = corpo;
     const usuario = porEmail.get(email);
     const conta = resumo(email); // e-mail inexistente conta igual, então o limite também não revela nada
     const regras = dispositivoConhecido(req, usuario)
@@ -225,7 +232,7 @@ export function criarAuth(db, { agora = () => new Date(), producao = process.env
 
   // JSON malformado ou grande demais: sem isto o Express responderia HTML.
   rotas.use((erro, req, res, next) => {
-    if (!(erro.status >= 400 && erro.status < 500)) return next(erro);
+    if (erro instanceof ErroApi || !(erro.status >= 400 && erro.status < 500)) return next(erro);
     falhar(res, erro.status, 'dados_invalidos', 'Não foi possível ler os dados enviados.');
   });
 
