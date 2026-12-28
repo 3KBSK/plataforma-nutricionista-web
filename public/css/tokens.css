@@ -1,17 +1,17 @@
-/* Tokens do site. Decisoes e contrastes em DESIGN.md. Importar antes de qualquer outro CSS. */
+/* Tokens do site: cores, letras e medidas. Trocar a identidade visual é trocar este arquivo. Importar antes de qualquer outro CSS. */
 
 @font-face {
-  font-family: "Londrina Solid";
-  src: url("/assets/fonts/londrina-solid-latin-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Jost";
+  src: url("/assets/fonts/jost-latin-wght.woff2") format("woff2");
+  font-weight: 300 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Asap";
-  src: url("/assets/fonts/asap-latin-wght.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Nunito Sans";
+  src: url("/assets/fonts/nunito-sans-latin-wght.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -19,55 +19,55 @@
 :root {
   color-scheme: light;
 
-  /* Neutros: louca com um fio de verde */
-  --louca-0: #ffffff;
-  --louca-50: #f5f8f4;
-  --louca-100: #e9efe8;
-  --louca-200: #dbe4da;
-  --louca-300: #c4d0c5;
-  --louca-500: #76887b;
-  --louca-600: #5a6c60;
-  --louca-700: #44574b;
-  --louca-900: #13251b;
+  /* Neutros: papel, linho e cacau */
+  --neutro-0: #ffffff;
+  --neutro-50: #faf8f5;
+  --neutro-100: #f0eae2;
+  --neutro-200: #ddd2c5;
+  --neutro-300: #cdbdab;
+  --neutro-500: #8a7667;
+  --neutro-600: #6e5f54;
+  --neutro-700: #685a50;
+  --neutro-900: #3a2e27;
 
-  /* Primaria: couve. Cor de campo e de clique */
-  --couve: #175c3d;
-  --couve-escuro: #0f452d;
-  --couve-claro: #dfeee1;
+  /* Primaria: terra. Clique e ligacao */
+  --terra: #6f5442;
+  --terra-escuro: #58412f;
+  --terra-claro: #f0eae2;
 
-  /* Posicao: broto. Onde voce esta */
-  --broto: #cde58c;
-  --broto-claro: #ecf6d2;
+  /* Areia: onde voce esta. Argila: contorno do que esta escolhido */
+  --areia: #e3d7c8;
+  --areia-claro: #f0eae2;
+  --argila: #b39278;
+  --argila-forte: #a07f65;
+  --oliva: #7f8164;
 
-  /* Secundaria: goiaba. Conteudo dos utensilios e detalhe pequeno */
-  --goiaba: #f6a88f;
-  --goiaba-claro: #fde6dd;
-  --goiaba-texto: #9c3a20;
+  /* Agua: so o horario escolhido */
+  --agua: #c3e0e8;
+  --agua-borda: #8fbfcd;
 
-  /* Apelidos antigos: nao usar em codigo novo */
-  --maracuja: var(--broto);
-  --maracuja-claro: var(--broto-claro);
-  --roxinho: var(--couve);
-  --roxinho-escuro: var(--couve-escuro);
-  --roxinho-claro: var(--couve-claro);
+  /* Horario ocupado */
+  --ocupado: #e9e7e4;
+  --ocupado-borda: #dcd9d5;
+  --ocupado-texto: #67625e;
 
   /* Superficies */
-  --fundo: var(--louca-50);
-  --superficie-escura: var(--louca-900);
+  --fundo: var(--neutro-50);
+  --superficie-rodape: var(--areia);
 
-  /* Semanticas: texto sobre o fundo do par. Sucesso e azulado para nao virar botao */
-  --sucesso: #0b6270;
-  --sucesso-fundo: #dff1f4;
+  /* Semanticas: texto sobre o fundo do par. Sucesso e oliva escuro, sempre com icone e palavra */
+  --sucesso: #565a3a;
+  --sucesso-fundo: #edefe0;
   --aviso: #744a00;
   --aviso-fundo: #fcefcf;
   --erro: #b3202c;
   --erro-fundo: #fce8e8;
-  --info: #3a4f8c;
-  --info-fundo: #e9edf8;
+  --info: #58412f;
+  --info-fundo: #f0eae2;
 
   /* Tipografia */
-  --fonte-cartaz: "Londrina Solid", "Arial Narrow", sans-serif;
-  --fonte-texto: "Asap", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-cartaz: "Jost", system-ui, sans-serif;
+  --fonte-texto: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --t-12: 0.75rem;
   --t-14: 0.875rem;
@@ -76,11 +76,10 @@
   --t-20: 1.25rem;
   --t-24: 1.5rem;
   --t-30: 1.875rem;
-  --t-cartaz-3: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);   /* 28 a 36 */
-  --t-cartaz-2: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);       /* 36 a 56 */
-  --t-cartaz-1: clamp(3rem, 1.9rem + 4.7vw, 6rem);          /* 48 a 96 */
+  --t-cartaz-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  --t-cartaz-2: clamp(2.35rem, 1.6rem + 3vw, 3.7rem);
 
-  --lh-cartaz: 0.98;
+  --lh-cartaz: 1.15;
   --lh-titulo: 1.2;
   --lh-ui: 1.35;
   --lh-texto: 1.6;
@@ -104,39 +103,33 @@
   --e-24: 6rem;
   --e-32: 8rem;
 
-  --margem-pagina: clamp(1.25rem, 5vw, 4rem);
-  --secao: clamp(4rem, 9vw, 8rem);
-  --largura-site: 80rem;
+  --margem-pagina: clamp(1.25rem, 4vw, 4rem);
+  --secao: clamp(3.5rem, 8vw, 6.5rem);
+  --largura-site: 70rem;
   --largura-painel: 90rem;
   --largura-texto: 38rem;
   --lateral-painel: 15rem;
 
   /* Raios */
   --r-1: 4px;
-  --r-2: 8px;   /* botao, campo, horario */
-  --r-3: 14px;  /* folha, painel, dialogo */
-  --r-total: 999px; /* so prato, avatar e ponto de situacao */
+  --r-2: 12px;  /* campo, horario */
+  --r-3: 20px;  /* folha, painel, dialogo */
+  --r-total: 999px; /* botao e cartao do menu */
 
   /* Alturas */
   --h-controle: 2.75rem;    /* 44 */
   --h-controle-g: 3.25rem;  /* 52 */
   --h-controle-p: 2.25rem;  /* 36, so no painel com ponteiro fino */
-  --h-topo: 4.5rem;
+  --h-topo: 4.75rem;
 
   /* Elevacao: so para o que flutua */
-  --sombra-flutua: 0 8px 28px rgb(19 37 27 / 0.18);
+  --sombra-flutua: 0 8px 28px rgb(58 46 39 / 0.16);
 
-  /* Movimento. As molas viram a curva comum onde linear() nao existe. */
+  /* Movimento */
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
-  --mola-botao: var(--curva);
-  --mola-aba: var(--curva);
   --rapido: 140ms;
   --medio: 220ms;
-  --aba: 320ms;
-  --mola: 420ms;
-  --prato: 900ms;
-  --agua: 700ms;    /* horario enchendo */
-  --casca: 620ms;   /* cada parte da fruta abrindo */
+  --aba: 380ms;
 
   --z-topo: 10;
   --z-dialogo: 100;
@@ -147,23 +140,24 @@
 :root,
 .folha,
 .dialogo {
-  --superficie: var(--louca-0);
-  --superficie-2: var(--louca-100);
-  --linha: var(--louca-200);        /* divisoria decorativa */
-  --borda-campo: var(--louca-500);  /* contorno de controle, 3:1 ou mais */
-  --texto: var(--louca-900);
-  --texto-2: var(--louca-700);
-  --texto-3: var(--louca-600);      /* so metadado */
-  --texto-inverso: var(--louca-0);
-  --texto-inverso-2: var(--louca-300);
-  --acao: var(--couve);
-  --acao-hover: var(--couve-escuro);
-  --acao-fundo: var(--couve-claro);
-  --selecao: var(--broto);
-  --selecao-fundo: var(--broto-claro);
-  --selecao-texto: var(--louca-900);
-  --foco: 0 0 0 2px var(--louca-0), 0 0 0 5px var(--louca-900);
-  --foco-escuro: 0 0 0 2px var(--louca-900), 0 0 0 5px var(--broto);
+  --superficie: var(--neutro-0);
+  --superficie-2: var(--neutro-100);
+  --linha: var(--neutro-200);        /* divisoria decorativa */
+  --borda-campo: var(--neutro-500);  /* contorno de controle, 3:1 ou mais */
+  --borda-suave: var(--neutro-300); /* horario e dia: a area toda e clicavel */
+  --texto: var(--neutro-900);
+  --texto-2: var(--neutro-700);
+  --texto-3: var(--neutro-600);      /* so metadado */
+  --texto-inverso: var(--neutro-0);
+  --texto-inverso-2: var(--neutro-300);
+  --acao: var(--terra);
+  --acao-hover: var(--terra-escuro);
+  --acao-fundo: var(--terra-claro);
+  --selecao: var(--areia);
+  --selecao-fundo: var(--areia-claro);
+  --selecao-texto: var(--neutro-900);
+  --foco: 0 0 0 2px var(--neutro-0), 0 0 0 5px var(--neutro-900);
+  --foco-escuro: 0 0 0 2px var(--neutro-900), 0 0 0 5px var(--argila);
 }
 
 .folha,
@@ -171,39 +165,11 @@
   color: var(--texto);
 }
 
-/* Contexto verde: hero, cabecalho, faixa das frutas, fechamento. Os mesmos nomes, invertidos */
-.campo-verde {
-  --texto: var(--louca-0);
-  --texto-2: var(--couve-claro);
-  --texto-3: var(--couve-claro);
-  --texto-inverso: var(--couve-escuro);
-  --acao: var(--louca-0);
-  --acao-hover: var(--couve-claro);
-  --acao-fundo: rgb(255 255 255 / 0.14); /* cartao que desliza no menu */
-  --superficie-2: var(--couve-escuro);
-  --linha: rgb(255 255 255 / 0.22);
-  --borda-campo: var(--couve-claro);
-  --foco: 0 0 0 2px var(--couve-escuro), 0 0 0 5px var(--louca-0);
-  background: var(--couve);
-  color: var(--texto);
-}
-
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --mola-botao: linear(0, 0.103, 0.331, 0.589, 0.815, 0.98, 1.079, 1.122, 1.123, 1.101, 1.069, 1.038, 1.012, 0.996, 0.987, 0.984, 0.986, 0.989, 0.993, 0.997, 1);
-    --mola-aba: linear(0, 0.06, 0.197, 0.36, 0.52, 0.66, 0.775, 0.862, 0.925, 0.968, 0.995, 1.011, 1.018, 1.02, 1.019, 1.016, 1.013, 1.01, 1.007, 1.005, 1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --rapido: 1ms;
     --medio: 1ms;
     --aba: 1ms;
-    --mola: 1ms;
-    --prato: 1ms;
-    --agua: 1ms;
-    --casca: 1ms;
   }
 }
 

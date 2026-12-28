@@ -2,24 +2,20 @@
 <html lang="pt-BR">
 <head>
   <title>Dúvidas frequentes | {{nome_profissional}}, nutricionista</title>
-  <meta name="description" content="Respostas sobre dieta, remarcação, resultados e privacidade.">
-  <meta name="theme-color" content="#175c3d">
+  <meta name="description" content="Respostas sobre o plano, remarcação, cancelamento e idade.">
+  <meta name="theme-color" content="#faf8f5">
   <!-- incluir: parciais/cabeca-publica.html -->
 </head>
 <body class="publico">
   <!-- incluir: parciais/cabecalho.html -->
   <main id="conteudo" tabindex="-1">
-    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Dúvidas de quem vai marcar</h1></div></header>
+    <header class="faixa-titulo"><div class="conteudo"><h1>Dúvidas de quem vai marcar</h1></div></header>
     <div class="corpo conteudo">
       <div class="texto">
-        <details class="duvida" open><summary>Vou sair com uma dieta pronta?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Você sai com metas combinadas. O plano aparece na sua área do paciente<span data-config="prazo_plano_dias"> em até {{prazo_plano_dias}} dias úteis</span>.</p></details>
-        <details class="duvida"><summary>Vou ter que cortar tudo o que gosto?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Não é o ponto de partida. Restrições só entram quando há motivo de saúde, e eu explico qual.</p></details>
-        <details class="duvida"><summary>Em quanto tempo vejo resultado?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Varia de pessoa para pessoa. Não prometo prazo nem número na balança.</p></details>
+        <details class="duvida" open><summary>Vou sair com uma dieta pronta?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Você sai com metas combinadas. O plano aparece na sua área do paciente<span data-config="prazo_plano"> em até {{prazo_plano}}</span>.</p></details>
         <details class="duvida" data-config="convenios"><summary>Você atende convênio?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>{{convenios}} Posso emitir recibo para você pedir reembolso, conforme as regras do seu plano.</p></details>
-        <details class="duvida"><summary>Posso remarcar?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Sim, pela área do paciente até {{cancelamento_horas}} horas antes. Depois disso, fale comigo diretamente.</p></details>
-        <details class="duvida"><summary>Atende crianças e adolescentes?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>O agendamento pelo site é para maiores de 18 anos. Para menores, o responsável deve falar comigo.</p></details>
-        <details class="duvida"><summary>Quem vê minhas informações?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Eu, para cuidar do seu atendimento. Ninguém recebe seus dados sem sua autorização, salvo obrigação legal.</p></details>
-        <h2>Ficou outra dúvida?</h2>
+        <details class="duvida"><summary>Posso remarcar ou cancelar?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>Sim, pela área do paciente até {{cancelamento_horas}} horas antes. Depois desse prazo, é cobrada uma taxa de cancelamento<span data-config="taxa_cancelamento"> de {{taxa_cancelamento}}</span>.</p></details>
+        <details class="duvida"><summary>Para quais idades é o agendamento?<svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-baixo"></use></svg></summary><p>O agendamento pelo site é para pessoas de 19 a 59 anos. Se o paciente for mais novo, o responsável deve <a href="/contato">falar comigo</a> antes de marcar.</p></details>
         <p><a class="botao botao-2 botao-g" href="/contato">Falar comigo</a></p>
       </div>
     </div>

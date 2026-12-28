@@ -1,7 +1,7 @@
 // Marcar consulta: aberto pela agenda e pela ficha do paciente.
 import { $, el } from '../comum/dom.js';
 import { api } from '../comum/api.js';
-import { MODALIDADE, TIPO, diaDe, hora, paraIso, quando } from '../comum/formato.js';
+import { TIPO, diaDe, hora, paraIso, quando } from '../comum/formato.js';
 import { escolhaDeHorario } from '../comum/horarios.js';
 import { aviso, campo, dialogo, falhou, lerCampos } from '../comum/ui.js';
 
@@ -49,19 +49,18 @@ export async function marcarConsulta({ paciente, dia = diaDe() } = {}) {
   });
 
   const tipo = campo({ nome: 'tipo', rotulo: 'Tipo', tipo: 'select', opcoes: TIPO });
-  const modalidade = campo({ nome: 'modalidade', rotulo: 'Modalidade', tipo: 'select', opcoes: MODALIDADE });
-  const { calendario, corpo } = quandoCampos({ dia, filtro: () => ({ tipo: $('select', tipo).value, modalidade: $('select', modalidade).value }) });
-  for (const c of [tipo, modalidade]) c.addEventListener('change', () => calendario.recarregar());
+  const { calendario, corpo } = quandoCampos({ dia, filtro: () => ({ tipo: $('select', tipo).value, modalidade: 'presencial' }) });
+  tipo.addEventListener('change', () => calendario.recarregar());
 
   const feita = await dialogo({
     titulo: paciente ? `Marcar consulta para ${paciente.nome}` : 'Marcar consulta', botao: 'Marcar consulta', enviando: 'Marcando…',
     corpo: [!paciente && busca, !paciente && achados,
-      el('div', { classe: 'dupla' }, tipo, modalidade),
+      tipo,
       ...corpo, el('p', { classe: 'metadado' }, 'Digitando, você pode marcar fora da grade e sem antecedência. Só não pode sobrepor outra consulta ou bloqueio.')],
     acao: (form) => {
       if (!escolhido) throw Object.assign(new Error('Escolha o paciente.'), { codigo: 'falta', campos: { paciente_id: 'Escolha um paciente da lista.' } });
       const v = lerCampos(form);
-      return api.post('/admin/consultas', { paciente_id: escolhido.id, tipo: v.tipo, modalidade: v.modalidade, inicio: paraIso(v.dia, v.inicio) });
+      return api.post('/admin/consultas', { paciente_id: escolhido.id, tipo: v.tipo, modalidade: 'presencial', inicio: paraIso(v.dia, v.inicio) });
     },
   });
   if (feita) aviso(`Consulta marcada: ${quando(feita.inicio).toLowerCase()}`);

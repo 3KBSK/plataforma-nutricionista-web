@@ -1,6 +1,6 @@
 import { $, desenho, el } from '../comum/dom.js';
 import { api } from '../comum/api.js';
-import { MODALIDADE, SITUACAO, TIPO, dataCurta, dataLonga, hora, idade, quando, telefone } from '../comum/formato.js';
+import { SITUACAO, dataCurta, dataLonga, hora, idade, nomeDaConsulta, quando, telefone } from '../comum/formato.js';
 import { alerta, aviso, botaoDeAcao, campo, carregar, dialogo, dialogoLink, ligarAbas, menuDeOpcoes, situacao, vazio } from '../comum/ui.js';
 import { respostasEscritas } from '../comum/pre-consulta.js';
 import { painelEvolucao } from './evolucao.js';
@@ -32,7 +32,7 @@ function desenhar(d) {
     cuidados.length > 0 && alerta('aviso', cuidados.map((t) => el('p', {}, t)))));
 
   $('#p-consultas').replaceChildren(d.consultas.length ? el('ul', { classe: 'lista' }, d.consultas.map((c) => el('li', {},
-    el('div', {}, el('b', {}, quando(c.inicio)), el('span', { classe: 'secundario' }, `${TIPO[c.tipo]}, ${MODALIDADE[c.modalidade].toLowerCase()}`),
+    el('div', {}, el('b', {}, quando(c.inicio)), el('span', { classe: 'secundario' }, nomeDaConsulta(c)),
       c.situacao === 'agendada' && c.modalidade === 'online' && el('div', {}, d.termo_teleconsulta_aceito ? situacao('Termo aceito', 'i-ok', 'ok') : situacao('Falta aceitar o termo da teleconsulta', 'i-relogio', 'aviso'))),
     situacao(...SITUACAO[c.situacao]), el('span', { classe: 'linha-acoes' }, menuDeOpcoes(`Ações da consulta de ${dataLonga(c.inicio)}`, acoesDaConsulta(c, atualizar).slice(1))))))
     : vazio('Nenhuma consulta registrada.'));

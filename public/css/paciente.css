@@ -1,5 +1,5 @@
 /* Área do paciente: louça. */
-.paciente h1 { font: 400 var(--t-cartaz-3)/var(--lh-cartaz) var(--fonte-cartaz); }
+.paciente h1 { font: 300 var(--t-cartaz-3)/var(--lh-cartaz) var(--fonte-cartaz); }
 .topo-paciente { background: var(--superficie); border-bottom: 1px solid var(--linha); }
 .topo-paciente > .conteudo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); min-height: var(--h-topo); padding-block: var(--e-2); }
 .topo-paciente .marca b { font-size: 1.125rem; }

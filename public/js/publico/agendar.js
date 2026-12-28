@@ -1,27 +1,23 @@
 import { $, $$, el } from '../comum/dom.js';
 import { api, sessao } from '../comum/api.js';
-import { MODALIDADE, TIPO, diaDe, diaExtenso, hora, quando } from '../comum/formato.js';
-import { deslizante } from '../comum/deslizante.js';
+import { TIPO_SITE as TIPO, diaDe, diaExtenso, hora, quando } from '../comum/formato.js';
 import { escolhaDeHorario, esquecerEscolha, guardarEscolha, lerEscolha } from '../comum/horarios.js';
 import { botaoProgresso } from '../comum/progresso.js';
-import { alerta, carregar, limparErros, localDaConsulta, mostrarErros } from '../comum/ui.js';
+import { alerta, carregar, localDaConsulta } from '../comum/ui.js';
 
 const remarcar = new URLSearchParams(location.search).get('remarcar');
 const grade = $('.agendar-grade');
 const resumo = $('#resumo');
 const acoes = $('#resumo-acoes');
 const erroResumo = $('#resumo-erro');
-const passoTermo = $('#passo-termo');
-const aceite = $('#aceite-termo');
-const comTele = !document.documentElement.dataset.configVazias.split(' ').includes('teleconsulta_ativa');
 
 const guardada = remarcar ? {} : lerEscolha();
 const escolha = {
   tipo: TIPO[guardada.tipo] ? guardada.tipo : 'primeira',
-  modalidade: comTele && guardada.modalidade === 'online' ? 'online' : 'presencial',
+  modalidade: 'presencial',
   inicio: guardada.inicio ?? null,
 };
-let filtroDaEscolha = { tipo: escolha.tipo, modalidade: escolha.modalidade }; // com que tipo e modalidade o horário foi escolhido
+let tipoDaEscolha = escolha.tipo; // com que tipo o horário foi escolhido
 let usuario = null;
 let area = null; // resumo do paciente
 let consulta = null; // a que está sendo remarcada
@@ -51,34 +47,28 @@ function montar() {
     $('h1').textContent = 'Remarcar consulta';
     espera.append(alerta('info', `Horário atual: ${quando(consulta.inicio).toLowerCase()}. Ele continua seu até você confirmar o novo.`));
     $('#passo-tipo').hidden = true;
-    $('#passo-modalidade').hidden = true;
   } else if (area?.proxima_consulta) {
     espera.append(alerta('info', el('p', {}, `Você já tem consulta marcada: ${quando(area.proxima_consulta.inicio).toLowerCase()}.`),
       el('a', { href: '/minha-area' }, 'Ver, remarcar ou cancelar na minha área')));
     return;
   }
   conferirRetorno();
-  for (const nome of ['tipo', 'modalidade']) {
-    for (const r of $$(`input[name="${nome}"]`)) {
-      r.checked = r.value === escolha[nome];
-      r.addEventListener('change', () => {
-        escolha[nome] = r.value;
-        conferirRetorno();
-        escolhaHorario.recarregar();
-        atualizar();
-      });
-    }
+  for (const r of $$('input[name="tipo"]')) {
+    r.checked = r.value === escolha.tipo;
+    r.addEventListener('change', () => {
+      escolha.tipo = r.value;
+      conferirRetorno();
+      escolhaHorario.recarregar();
+      atualizar();
+    });
   }
-  const trilho = $('#passo-modalidade .abas-trilho');
-  deslizante(trilho, () => $('label:has(:checked)', trilho));
-  aceite.addEventListener('change', () => limparErros(passoTermo));
   grade.hidden = false;
   escolhaHorario = escolhaDeHorario($('#escolha'), {
-    filtro: () => ({ tipo: escolha.tipo, modalidade: escolha.modalidade }), inicial: escolha.inicio,
+    filtro, inicial: escolha.inicio,
     aoEscolher(inicio, perdido) {
       escolha.inicio = inicio;
       erroResumo.replaceChildren();
-      if (inicio) filtroDaEscolha = filtroAtual(); else explicarPerda(perdido);
+      if (inicio) tipoDaEscolha = escolha.tipo; else explicarPerda(perdido);
       atualizar();
     },
   });
@@ -87,7 +77,7 @@ function montar() {
   escolhaHorario.pronto.then(() => { if (usuario && !remarcar && escolha.inicio && !tipoTrocado) faltaConfirmar(); });
 }
 
-const filtroAtual = () => ({ tipo: escolha.tipo, modalidade: escolha.modalidade });
+function filtro() { return { tipo: escolha.tipo, modalidade: escolha.modalidade }; }
 
 /** Voltou do cadastro com horário escolhido: vai direto ao que falta. No celular, os passos ficam recolhidos. */
 function faltaConfirmar() {
@@ -98,17 +88,13 @@ function faltaConfirmar() {
   resumo.focus();
 }
 
-/** O horário saiu porque outra duração não cabe, porque a modalidade mudou ou porque alguém marcou antes. */
+/** O horário saiu porque o outro tipo de consulta não começa nessa hora ou porque alguém marcou antes. */
 async function explicarPerda(perdido) {
-  const agora = filtroAtual();
-  const mudouTipo = filtroDaEscolha.tipo !== agora.tipo;
+  const agora = escolha.tipo;
   let motivo = 'O horário que você tinha escolhido não está mais livre.';
-  if (mudouTipo || filtroDaEscolha.modalidade !== agora.modalidade) {
-    const antes = await api.get(`/horarios?${new URLSearchParams({ ...filtroDaEscolha, de: diaDe(perdido), dias: 1 })}`).catch(() => null);
-    if (antes?.dias.some((d) => d.horarios.includes(perdido))) {
-      motivo = mudouTipo ? `${TIPO[agora.tipo]} dura ${$('#passo-tipo').dataset[agora.tipo]} minutos e não cabe às ${hora(perdido)}.`
-        : `Não há atendimento ${MODALIDADE[agora.modalidade].toLowerCase()} às ${hora(perdido)} desse dia.`;
-    }
+  if (tipoDaEscolha !== agora) {
+    const antes = await api.get(`/horarios?${new URLSearchParams({ ...filtro(), tipo: tipoDaEscolha, de: diaDe(perdido), dias: 1 })}`).catch(() => null);
+    if (antes?.dias.some((d) => d.horarios.includes(perdido))) motivo = `Não há vaga para ${TIPO[agora].toLowerCase()} às ${hora(perdido)} desse dia.`;
   }
   await sugerir('aviso', motivo, perdido);
 }
@@ -128,19 +114,13 @@ function conferirRetorno() {
   if (remarcar || escolha.tipo !== 'retorno' || !area || area.pode_retorno) return;
   escolha.tipo = 'primeira';
   $('input[value="primeira"]').checked = true;
-  caixa.append(alerta('aviso', 'O retorno vale até 6 meses depois de uma consulta realizada. Deixamos “Primeira consulta” marcada.'));
+  caixa.append(alerta('aviso', 'A segunda consulta vale até 6 meses depois de uma consulta realizada. Deixamos “Primeira consulta” marcada.'));
 }
 
 function atualizar() {
-  const { tipo, modalidade, inicio } = escolha;
+  const { tipo, inicio } = escolha;
   if (!remarcar) guardarEscolha(escolha);
-  $('#resumo-dia').textContent = inicio ? `${diaExtenso(inicio)}, às ${hora(inicio)}` : 'Escolha um horário';
-  $('#resumo-tipo').textContent = `${TIPO[tipo]}, ${MODALIDADE[modalidade].toLowerCase()}`;
-
-  const termo = area?.termo_teleconsulta;
-  passoTermo.hidden = !(usuario && !remarcar && modalidade === 'online' && inicio && termo && !termo.aceito);
-  if (!passoTermo.hidden) $('#texto-termo').textContent = termo.texto;
-
+  $('#resumo-dia').textContent = inicio ? `${TIPO[tipo]}: ${diaExtenso(inicio).toLowerCase()}, às ${hora(inicio)}.` : 'Escolha um horário.';
   if (!inicio) { acoes.replaceChildren(); return; }
   if (!usuario) {
     acoes.replaceChildren(el('a', { classe: 'botao', href: '/criar-conta?volta=/agendar' }, 'Criar conta'),
@@ -157,15 +137,11 @@ function atualizar() {
 }
 
 async function enviar() {
-  if (!passoTermo.hidden && !aceite.checked) {
-    mostrarErros(passoTermo, { termo: 'Leia o termo e marque o aceite para confirmar.' });
-    return;
-  }
   const pedido = { ...escolha };
   erroResumo.replaceChildren();
   try {
     const feita = await confirmar(() => (remarcar ? api.post(`/paciente/consultas/${consulta.id}/remarcar`, { inicio: pedido.inicio })
-      : api.post('/paciente/consultas', { ...pedido, ...(!passoTermo.hidden && { aceite_termo_teleconsulta: true }) })));
+      : api.post('/paciente/consultas', pedido)));
     if (feita) concluir(feita);
   } catch (erro) {
     await explicar(erro, pedido.inicio);
@@ -182,7 +158,6 @@ async function explicar(erro, perdido) {
     erroResumo.replaceChildren(alerta('erro', el('p', {}, erro.message), el('a', { href: '/minha-area' }, 'Ir para minha área')));
     return;
   }
-  if (erro.codigo === 'termo_necessario') { area = await api.get('/paciente/resumo'); atualizar(); }
   erroResumo.replaceChildren(alerta('erro', erro.message, Object.values(erro.campos ?? {}).map((t) => el('p', {}, t))));
 }
 

@@ -3,13 +3,13 @@
 <head>
   <title>Termos de uso | {{nome_profissional}}, nutricionista</title>
   <meta name="description" content="Regras da conta, de remarcação e limites do atendimento.">
-  <meta name="theme-color" content="#175c3d">
+  <meta name="theme-color" content="#faf8f5">
   <!-- incluir: parciais/cabeca-publica.html -->
 </head>
 <body class="publico">
   <!-- incluir: parciais/cabecalho.html -->
   <main id="conteudo" tabindex="-1">
-    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Termos de uso</h1></div></header>
+    <header class="faixa-titulo"><div class="conteudo"><h1>Termos de uso</h1></div></header>
     <div class="corpo conteudo">
       <div class="texto linhas" data-config="texto_termos">{{texto_termos}}</div>
       <div class="texto" data-config-sem="texto_termos">
@@ -18,9 +18,9 @@
           <li><a href="#conta">Sua conta</a></li><li><a href="#remarcar">Marcar, remarcar e cancelar</a></li><li><a href="#plano">Seu plano</a></li><li><a href="#limites">Limites do atendimento</a></li>
         </ul></nav>
         <h2 id="conta">Sua conta</h2>
-        <p>A conta é pessoal e para maiores de 18 anos. Use dados verdadeiros e não compartilhe sua senha. Se esquecer a senha, peça um link novo ao consultório.</p>
+        <p>A conta é pessoal e para pessoas de 19 a 59 anos. Use dados verdadeiros e não compartilhe sua senha. Se esquecer a senha, peça um link novo ao consultório.</p>
         <h2 id="remarcar">Marcar, remarcar e cancelar</h2>
-        <p>Ao confirmar um horário, ele fica reservado para você. Pelo site, dá para remarcar ou cancelar até {{cancelamento_horas}} horas antes. Depois disso, fale com o consultório.</p>
+        <p>Ao confirmar um horário, ele fica reservado para você. Pelo site, dá para remarcar ou cancelar até {{cancelamento_horas}} horas antes. Depois desse prazo, é cobrada uma taxa de cancelamento<span data-config="taxa_cancelamento"> de {{taxa_cancelamento}}</span>.</p>
         <h2 id="plano">Seu plano</h2>
         <p>O plano é feito para você, a partir da sua avaliação. Não use como orientação para outra pessoa. Cada plano tem um código que confirma a autoria em <a href="/verificar">Conferir documento</a>.</p>
         <h2 id="limites">Limites do atendimento</h2>

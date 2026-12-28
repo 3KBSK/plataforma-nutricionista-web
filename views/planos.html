@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Planos de acompanhamento | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Compare os planos de acompanhamento nutricional: consultas, retornos e o que cada um inclui.">
+  <meta name="theme-color" content="#faf8f5">
+  <!-- incluir: parciais/cabeca-publica.html -->
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo"><div class="conteudo"><h1>Planos de acompanhamento</h1><p>Todos incluem dieta personalizada e dúvidas pelo WhatsApp a qualquer momento.</p></div></header>
+    <div class="corpo conteudo">
+      <!-- Os descontos e as parcelas são calculados em src/servicos/configuracao.js (PAGAMENTO): mudar lá e aqui. -->
+      <div class="planos">
+        <article class="plano">
+          <h2>Básico</h2>
+          <p class="preco" data-config="preco_basico">{{preco_basico}}</p>
+          <ul class="itens">
+            <li>Dieta personalizada</li>
+            <li>Primeiro retorno após 1 mês</li>
+            <li>Demais retornos pagos à parte</li>
+            <li>Dúvidas pelo WhatsApp a qualquer momento</li>
+          </ul>
+          <dl data-config="preco_basico">
+            <div><dt>Pix, 3% de desconto</dt><dd>{{pix_basico}}</dd></div>
+            <div><dt>3x sem juros</dt><dd>{{parcela_basico}}</dd></div>
+          </dl>
+          <a class="botao botao-2 botao-g" href="/agendar" aria-label="Agendar com o plano Básico">Agendar</a>
+        </article>
+        <article class="plano">
+          <h2>Intermediário</h2>
+          <p class="preco" data-config="preco_intermediario">{{preco_intermediario}}</p>
+          <ul class="itens">
+            <li>Dieta personalizada</li>
+            <li>1 consulta e 2 retornos</li>
+            <li>Ebook de receita personalizado para sua dieta</li>
+            <li>Dúvidas a qualquer momento</li>
+          </ul>
+          <dl data-config="preco_intermediario">
+            <div><dt>Pix, 5% de desconto</dt><dd>{{pix_intermediario}}</dd></div>
+            <div><dt>5x sem juros</dt><dd>{{parcela_intermediario}}</dd></div>
+          </dl>
+          <a class="botao botao-2 botao-g" href="/agendar" aria-label="Agendar com o plano Intermediário">Agendar</a>
+        </article>
+        <article class="plano">
+          <h2>Avançado</h2>
+          <p class="preco" data-config="preco_avancado">{{preco_avancado}}</p>
+          <ul class="itens">
+            <li>Dieta personalizada</li>
+            <li>1 consulta e 3 retornos</li>
+            <li>Ebook de receita personalizado para sua dieta</li>
+            <li>Idas ao mercado com a nutricionista</li>
+            <li>Educação nutricional sobre rótulos, lista de ingredientes e melhores escolhas</li>
+          </ul>
+          <dl data-config="preco_avancado">
+            <div><dt>Pix, 10% de desconto</dt><dd>{{pix_avancado}}</dd></div>
+            <div><dt>10x sem juros</dt><dd>{{parcela_avancado}}</dd></div>
+          </dl>
+          <a class="botao botao-2 botao-g" href="/agendar" aria-label="Agendar com o plano Avançado">Agendar</a>
+        </article>
+      </div>
+      <p class="planos-nota" data-config-sem="exibir_valores">Para saber os valores, <a href="/contato">fale comigo</a>.</p>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

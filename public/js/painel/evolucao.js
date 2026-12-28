@@ -1,7 +1,7 @@
 // Aba Evolução: histórico, tabela de medidas e registro. Sem cor de "bom" ou "ruim".
 import { $, desenho, el } from '../comum/dom.js';
 import { api } from '../comum/api.js';
-import { MODALIDADE, TIPO, dataCurta, dataLonga, numero, quando } from '../comum/formato.js';
+import { TIPO, dataCurta, dataLonga, nomeDaConsulta, numero, quando } from '../comum/formato.js';
 import { criarRascunho, podeSair } from '../comum/rascunho.js';
 import { aviso, campo, carregar, dialogo, lerCampos, limparErros, mostrarErros, ocupar, situacao, vazio } from '../comum/ui.js';
 
@@ -36,7 +36,7 @@ function registro(e, abrir, recarregar) {
     acao: (form) => api.post(`/admin/evolucoes/${e.id}/adendos`, lerCampos(form)) })) { aviso('Adendo registrado'); recarregar(); }
   };
   return el('article', { classe: 'folha registro' },
-    el('header', {}, el('div', {}, el('h3', {}, dataLonga(e.data_hora)), el('p', { classe: 'metadado' }, `${TIPO[e.tipo]}, ${MODALIDADE[e.modalidade].toLowerCase()}`)),
+    el('header', {}, el('div', {}, el('h3', {}, dataLonga(e.data_hora)), el('p', { classe: 'metadado' }, nomeDaConsulta(e))),
       e.situacao === 'rascunho' ? el('div', { classe: 'acoes' }, situacao('Rascunho', 'i-editar', 'aviso'), el('button', { type: 'button', classe: 'botao botao-2', click: () => abrir(e) }, 'Continuar'))
         : el('div', { classe: 'acoes' }, situacao('Finalizada', 'i-ok', 'ok'), el('button', { type: 'button', classe: 'botao botao-3', click: adendo }, desenho('i-adendo'), 'Registrar adendo'))),
     el('dl', { classe: 'ficha' }, par('Relato', e.relato, true), par('Triagem', e.triagem), par('Exame físico', e.exame_fisico),
@@ -87,8 +87,7 @@ function formulario(alvo, { pacienteId, consultas, evolucoes }, evolucao, voltar
     el('div', {}, el('h2', { tabindex: '-1' }, evolucao ? `Evolução de ${dataLonga(evolucao.data_hora)}` : 'Nova evolução'), el('p', { classe: 'secundario' }, 'Relato, diagnóstico e conduta são obrigatórios só para finalizar.')),
     parte('Atendimento',
       campo({ nome: 'consulta_id', rotulo: 'Consulta', tipo: 'select', valor: sugerida ?? '', opcoes: Object.fromEntries([['', 'Sem consulta vinculada'], ...usaveis.map((c) => [`c${c.id}`, `${quando(c.inicio)}, ${TIPO[c.tipo].toLowerCase()}`])]) }),
-      el('div', { classe: 'dupla' }, campo({ nome: 'tipo', rotulo: 'Tipo', tipo: 'select', opcoes: TIPO, valor: v.tipo ?? daConsulta?.tipo ?? 'primeira' }),
-        campo({ nome: 'modalidade', rotulo: 'Modalidade', tipo: 'select', opcoes: MODALIDADE, valor: v.modalidade ?? daConsulta?.modalidade ?? 'presencial' })),
+      campo({ nome: 'tipo', rotulo: 'Tipo', tipo: 'select', opcoes: TIPO, valor: v.tipo ?? daConsulta?.tipo ?? 'primeira' }),
       texto('relato', 'Relato do paciente', { rows: 5 }), texto('triagem', 'Triagem ou nível de assistência', { opcional: true, rows: 2 })),
     parte('Medidas', campo({ nome: 'origem_medidas', rotulo: 'Origem das medidas', tipo: 'select', valor: v.origem_medidas ?? '', opcoes: { '': 'Não informada', ...ORIGEM } }),
       el('div', { classe: 'dupla' }, medida('peso_kg', 'Peso', 'kg'), medida('altura_cm', 'Altura', 'cm')), imc,
@@ -106,7 +105,9 @@ function formulario(alvo, { pacienteId, consultas, evolucoes }, evolucao, voltar
 
   function ler() {
     const d = lerCampos(form);
-    return { ...d, consulta_id: d.consulta_id ? Number(d.consulta_id.slice(1)) : null };
+    const consulta_id = d.consulta_id ? Number(d.consulta_id.slice(1)) : null;
+    const modalidade = consultas.find((c) => c.id === consulta_id)?.modalidade ?? v.modalidade ?? 'presencial';
+    return { ...d, consulta_id, modalidade };
   }
   function calcular() {
     const { peso_kg: p, altura_cm: a } = lerCampos(form);

@@ -6,6 +6,8 @@ import { after, beforeEach, test } from 'node:test';
 import { fazerBackup } from '../src/db/backup.js';
 import { abrirBanco, transacao } from '../src/db/index.js';
 import { popularDemo } from '../src/db/seed-demo.js';
+import { horariosLivres } from '../src/servicos/agenda.js';
+import { lerConfiguracao } from '../src/servicos/configuracao.js';
 
 const pasta = mkdtempSync(join(tmpdir(), 'nutri-db-'));
 after(() => rmSync(pasta, { recursive: true, force: true }));
@@ -204,6 +206,8 @@ test('demonstração popula e o backup restaura igual', async () => {
   assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0);
   assert.equal(db.prepare("SELECT count(*) AS n FROM planos WHERE situacao = 'publicado'").get().n, 1);
   assert.equal(db.prepare("SELECT count(*) AS n FROM usuarios WHERE email NOT LIKE '%.invalid'").get().n, 0);
+  const { dias } = horariosLivres(db, lerConfiguracao(db), { tipo: 'primeira', modalidade: 'presencial', de: '2027-01-04', dias: 7, agora: new Date('2027-01-01T12:00:00Z') });
+  assert.deepEqual(dias.filter((d) => d.horarios.length).map((d) => d.horarios.length + d.ocupados.length), [4, 4, 4, 4]); // segunda a quinta, quatro inícios
 
   const destino = await fazerBackup({ origem, pasta: join(pasta, 'copias') }); // com o banco aberto e em uso
   assert.deepEqual(readdirSync(join(pasta, 'copias')), [destino.split(/[\\/]/).pop()]);

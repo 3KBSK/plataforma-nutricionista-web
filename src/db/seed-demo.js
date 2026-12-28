@@ -1,6 +1,6 @@
 // npm run demo: recria SOMENTE data/demo.db, com pessoas fictícias.
 import { randomBytes } from 'node:crypto';
-import { rmSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gerarHash } from '../auth/senha.js';
 import { criarAdmin, imprimirCredenciais } from './criar-admin.js';
@@ -14,12 +14,12 @@ const CONFIG = {
   modo_demo: 'true', nome_profissional: 'Nutricionista Exemplo', crn_regiao: '0', crn_numero: '00000',
   email_contato: 'contato@exemplo.invalid', contato_privacidade: 'Nutricionista Exemplo, privacidade@exemplo.invalid',
   endereco: 'Rua Fictícia, 100, sala 1', bairro: 'Bairro Exemplo', cidade: 'Cidade Exemplo', uf: 'XX',
-  horario_atendimento: 'Segunda a sexta, 9h às 12h e 14h às 18h', prazo_plano_dias: '3',
+  horario_atendimento: 'Segunda a quinta, das 7h às 21h', prazo_plano_dias: '5',
+  duracao_primeira: '120', duracao_retorno: '60', intervalo_min: '60',
+  inicios_primeira: '07:00 10:00 13:00 16:00', inicios_retorno: '07:00 09:00 11:00 13:00 15:00 17:00',
+  exibir_valores: 'true', preco_basico: '100,00', preco_intermediario: '200,00', preco_avancado: '300,00',
   biografia: 'Texto de demonstração. A biografia real é escrita pela profissional.',
   formacao: 'Curso de exemplo, Instituição Exemplo, 2000',
-  publicos_atendidos: 'Pressão, glicose ou colesterol alterados\nAlimentação vegetariana\nOrganizar a comida da semana',
-  teleconsulta_ativa: 'true', cadastro_enutricionista: 'true', versao_termo_teleconsulta: 'demo-1',
-  termo_teleconsulta: 'TEXTO DE DEMONSTRAÇÃO, SEM VALIDADE. O termo real deve ser copiado da Resolução CFN 760/2023 pela profissional.',
 };
 
 const PACIENTES = [
@@ -54,23 +54,25 @@ const REFEICOES = [
     ['Sopa de abóbora com carne moída', '1 prato fundo', 350, 'g', 'Repetir o almoço em porção menor']]],
 ];
 
-export async function popularDemo(db, agora = new Date()) {
-  const admin = await criarAdmin(db, { nome: CONFIG.nome_profissional, email: 'nutri@exemplo.invalid', senha: SENHA_DEMO });
+/** `dados` troca valores de CONFIG: serve para ver o site com o nome e os contatos reais sem publicar nada disso. */
+export async function popularDemo(db, agora = new Date(), dados = {}) {
+  const config = { ...CONFIG, ...dados };
+  const admin = await criarAdmin(db, { nome: config.nome_profissional, email: 'nutri@exemplo.invalid', senha: SENHA_DEMO });
   const senhaHash = await gerarHash(SENHA_DEMO);
   const iso = (instante) => new Date(instante).toISOString();
-  // Dia útil a N dias de hoje, na hora local informada (São Paulo é UTC-3 desde 2019).
+  // Dia de atendimento (segunda a quinta) a N dias de hoje, na hora local informada (São Paulo é UTC-3 desde 2019).
   const horario = (dias, hora) => {
     const base = new Date(+agora - 3 * HORA + dias * DIA);
-    while ([0, 6].includes(base.getUTCDay())) base.setUTCDate(base.getUTCDate() + Math.sign(dias));
+    while ([0, 5, 6].includes(base.getUTCDay())) base.setUTCDate(base.getUTCDate() + Math.sign(dias));
     return new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), hora + 3));
   };
 
   transacao(db, () => {
     const adminId = db.prepare("SELECT id FROM usuarios WHERE papel = 'admin'").get().id;
     const configurar = db.prepare('INSERT INTO configuracao (chave, valor) VALUES (?, ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor');
-    for (const [chave, valor] of Object.entries(CONFIG)) configurar.run(chave, valor);
-    const janela = db.prepare("INSERT INTO disponibilidade (dia_semana, inicio, fim, modalidade) VALUES (?, ?, ?, 'ambas')");
-    for (const dia of [1, 2, 3, 4, 5]) { janela.run(dia, '09:00', '12:00'); janela.run(dia, '14:00', '18:00'); }
+    for (const [chave, valor] of Object.entries(config)) configurar.run(chave, valor);
+    const janela = db.prepare("INSERT INTO disponibilidade (dia_semana, inicio, fim, modalidade) VALUES (?, ?, ?, 'presencial')");
+    for (const dia of [1, 2, 3, 4]) janela.run(dia, '07:00', '21:00');
 
     const [um, dois, tres] = PACIENTES.map((p) => {
       const { id } = db.prepare("INSERT INTO usuarios (papel, nome, email, senha_hash) VALUES ('paciente', ?, ?, ?) RETURNING id").get(p.nome, p.email, senhaHash);
@@ -79,18 +81,16 @@ export async function popularDemo(db, agora = new Date()) {
       return id;
     });
 
-    const consulta = (paciente, tipo, modalidade, dias, hora, situacao) => {
+    const consulta = (paciente, tipo, dias, hora, situacao) => {
       const inicio = horario(dias, hora);
       return db.prepare(`INSERT INTO consultas (paciente_id, tipo, modalidade, inicio, fim, intervalo_min, situacao, atualizado_por)
-        VALUES (?, ?, ?, ?, ?, 15, ?, ?) RETURNING id, inicio, fim`)
-        .get(paciente, tipo, modalidade, iso(inicio), iso(+inicio + (tipo === 'primeira' ? 60 : 45) * 60_000), situacao, adminId);
+        VALUES (?, ?, 'presencial', ?, ?, 60, ?, ?) RETURNING id, inicio, fim`)
+        .get(paciente, tipo, iso(inicio), iso(+inicio + (tipo === 'primeira' ? 2 : 1) * HORA), situacao, adminId);
     };
-    const realizada = consulta(um, 'primeira', 'presencial', -30, 9, 'realizada');
-    consulta(um, 'retorno', 'presencial', 7, 10, 'agendada');
-    consulta(dois, 'primeira', 'online', 3, 14, 'agendada');
-    consulta(tres, 'primeira', 'presencial', -10, 15, 'faltou');
-    db.prepare("INSERT INTO consentimentos (paciente_id, tipo, versao, texto) VALUES (?, 'teleconsulta', ?, ?)")
-      .run(dois, CONFIG.versao_termo_teleconsulta, CONFIG.termo_teleconsulta);
+    const realizada = consulta(um, 'primeira', -30, 10, 'realizada');
+    consulta(um, 'retorno', 7, 9, 'agendada');
+    consulta(dois, 'primeira', 3, 13, 'agendada');
+    consulta(tres, 'primeira', -10, 16, 'faltou');
 
     const enviada = iso(new Date(realizada.inicio) - 2 * DIA);
     db.prepare("INSERT INTO consentimentos (paciente_id, tipo, versao, registrado_em) VALUES (?, 'saude', '1', ?)").run(um, enviada);
@@ -98,13 +98,13 @@ export async function popularDemo(db, agora = new Date()) {
       .run(um, JSON.stringify(RESPOSTAS), enviada, enviada);
     db.prepare("INSERT INTO pre_consultas (paciente_id, respostas) VALUES (?, ?)").run(dois, JSON.stringify({ motivo: 'Exemplo de rascunho.' }));
 
-    const crn = `CRN-${CONFIG.crn_regiao} ${CONFIG.crn_numero}`;
+    const crn = `CRN-${config.crn_regiao} ${config.crn_numero}`;
     const evolucao = db.prepare(`INSERT INTO evolucoes (paciente_id, consulta_id, situacao, data_hora, tipo, modalidade, relato, peso_kg, altura_cm,
         origem_medidas, diagnostico, conduta, metas, autor_id, autor_nome, autor_crn, finalizada_em)
       VALUES (?, ?, 'finalizada', ?, 'primeira', 'presencial', 'Relato fictício de demonstração.', 70, 168, 'aferida',
         'Diagnóstico fictício de demonstração.', 'Conduta fictícia de demonstração.', ?, ?, ?, ?, ?) RETURNING id`)
       .get(um, realizada.id, realizada.inicio, JSON.stringify([{ texto: 'Levar fruta para o lanche em três dias da semana', situacao: 'aberta' }]),
-        adminId, CONFIG.nome_profissional, crn, realizada.fim).id;
+        adminId, config.nome_profissional, crn, realizada.fim).id;
 
     const criarPlano = (titulo, refeicoes) => {
       const plano = db.prepare(`INSERT INTO planos (paciente_id, evolucao_id, titulo, objetivo, orientacoes, meta_agua_ml, energia_kcal, ocultar_valores)
@@ -120,7 +120,7 @@ export async function popularDemo(db, agora = new Date()) {
     const publicar = (plano, versao, quando) => {
       db.prepare("UPDATE planos SET situacao = 'substituido' WHERE paciente_id = ? AND situacao = 'publicado'").run(um);
       db.prepare("UPDATE planos SET situacao = 'publicado', versao = ?, codigo = ?, publicado_em = ?, vigencia_inicio = ?, autor_nome = ?, autor_crn = ? WHERE id = ?")
-        .run(versao, randomBytes(8).toString('hex').toUpperCase(), quando, quando.slice(0, 10), CONFIG.nome_profissional, crn, plano);
+        .run(versao, randomBytes(8).toString('hex').toUpperCase(), quando, quando.slice(0, 10), config.nome_profissional, crn, plano);
     };
     publicar(criarPlano('Plano inicial', REFEICOES.slice(0, 3)), 1, iso(new Date(realizada.fim).getTime() + DIA));
     publicar(criarPlano('Plano com jantar ajustado', REFEICOES), 2, iso(new Date(realizada.fim).getTime() + 8 * DIA));
@@ -135,9 +135,12 @@ if (import.meta.main) {
     if (process.env.NODE_ENV === 'production') throw new Error('os dados de demonstração não rodam com NODE_ENV=production.');
     const caminho = fileURLToPath(new URL('../../data/demo.db', import.meta.url));
     for (const sufixo of ['', '-wal', '-shm']) rmSync(caminho + sufixo, { force: true });
+    // Fora do git: dados reais do consultório só para conferir o site neste computador.
+    const local = fileURLToPath(new URL('../../data/consultorio.json', import.meta.url));
+    const dados = existsSync(local) ? JSON.parse(readFileSync(local, 'utf8')) : {};
     const db = abrirBanco(caminho);
     try {
-      const admin = await popularDemo(db);
+      const admin = await popularDemo(db, new Date(), dados);
       console.log(`Banco de demonstração recriado: ${caminho}\n\nNUTRICIONISTA`);
       imprimirCredenciais(admin);
       console.log(`PACIENTES (senha de todos: ${SENHA_DEMO})\n  ${PACIENTES.map((p) => p.email).join('\n  ')}`);

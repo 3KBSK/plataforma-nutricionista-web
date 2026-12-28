@@ -14,15 +14,14 @@ carregar(grade, () => api.get('/admin/disponibilidade'), ({ janelas }) => {
     const fechado = el('p', { classe: 'fechado' }, 'Não atende');
     const conferir = () => { fechado.hidden = lista.contains($('.janela', lista)); };
     const nova = (j) => {
-      const linha = el('div', { classe: 'janela' }, campo({ nome: 'inicio', rotulo: 'Das', tipo: 'time', valor: j.inicio, required: true }), campo({ nome: 'fim', rotulo: 'Às', tipo: 'time', valor: j.fim, required: true }),
-        campo({ nome: 'modalidade', rotulo: 'Modalidade', tipo: 'select', valor: j.modalidade, opcoes: { ambas: 'Presencial e online', presencial: 'Só presencial', online: 'Só online' } }));
+      const linha = el('div', { classe: 'janela' }, campo({ nome: 'inicio', rotulo: 'Das', tipo: 'time', valor: j.inicio, required: true }), campo({ nome: 'fim', rotulo: 'Às', tipo: 'time', valor: j.fim, required: true }));
       linha.dataset.dia = dia;
       linha.append(el('button', { type: 'button', classe: 'botao botao-3 botao-icone tirar', 'aria-label': `Remover horário de ${DIAS[dia].toLowerCase()}`, click: () => { linha.remove(); conferir(); sujo = true; adicionar.focus(); } }, desenho('i-excluir')));
       adicionar.before(linha);
       conferir();
       return linha;
     };
-    const adicionar = el('button', { type: 'button', classe: 'botao botao-3', 'aria-label': `Adicionar horário em ${DIAS[dia].toLowerCase()}`, click: () => { sujo = true; $('input', nova({ inicio: '', fim: '', modalidade: 'ambas' })).focus(); } }, desenho('i-mais'), 'Adicionar horário');
+    const adicionar = el('button', { type: 'button', classe: 'botao botao-3', 'aria-label': `Adicionar horário em ${DIAS[dia].toLowerCase()}`, click: () => { sujo = true; $('input', nova({ inicio: '', fim: '' })).focus(); } }, desenho('i-mais'), 'Adicionar horário');
     lista.append(fechado, adicionar);
     janelas.filter((j) => j.dia_semana === dia).forEach(nova);
     return el('div', { classe: 'dia-grade' }, el('b', {}, DIAS[dia]), lista);
@@ -30,7 +29,7 @@ carregar(grade, () => api.get('/admin/disponibilidade'), ({ janelas }) => {
   const form = el('form', { input: () => { sujo = true; } }, dias, el('div', { classe: 'barra-salvar' }, el('button', { type: 'submit', classe: 'botao' }, 'Salvar horários')));
   const linhas = () => $$('.janela', form);
   aoEnviar(form, { enviando: 'Salvando…', acao: async () => {
-    const enviadas = linhas().map((l) => ({ dia_semana: Number(l.dataset.dia), ...lerCampos(l) }));
+    const enviadas = linhas().map((l) => ({ dia_semana: Number(l.dataset.dia), ...lerCampos(l), modalidade: 'presencial' }));
     try {
       await api.put('/admin/disponibilidade', { janelas: enviadas });
       sujo = false;

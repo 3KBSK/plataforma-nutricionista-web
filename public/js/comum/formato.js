@@ -4,6 +4,7 @@ const formatador = (opcoes) => new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO
 const F = {
   hora: formatador({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
   semana: formatador({ weekday: 'long' }), curta: formatador({ weekday: 'short' }),
+  mes: formatador({ month: 'short' }),
   longa: formatador({ day: 'numeric', month: 'long', year: 'numeric' }),
   diaMes: formatador({ day: 'numeric', month: 'long' }),
   data: formatador({ day: '2-digit', month: '2-digit', year: 'numeric' }),
@@ -17,6 +18,7 @@ export const hora = (v) => F.hora.format(data(v));
 export const diaDe = (v = Date.now()) => iso.format(data(v));
 export const semana = (v) => maiuscula(F.semana.format(data(v)).replace('-feira', ''));
 export const semanaCurta = (v) => F.curta.format(data(v)).replace('.', '');
+export const mesCurto = (v) => F.mes.format(data(v)).replace('.', '');
 export const dataLonga = (v) => F.longa.format(data(v));
 export const diaMes = (v) => F.diaMes.format(data(v));
 export const dataCurta = (v) => F.data.format(data(v));
@@ -52,7 +54,10 @@ export function lerNumero(v) {
 export const telefone = (v) => String(v ?? '').replace(/^55(?=\d{10,11}$)/, '').replace(/^(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3');
 
 export const TIPO = { primeira: 'Primeira consulta', retorno: 'Retorno' };
-export const MODALIDADE = { presencial: 'Presencial', online: 'Online' };
+/** Como o site chama cada tipo para o paciente. */
+export const TIPO_SITE = { primeira: 'Primeira consulta', retorno: 'Segunda consulta' };
+/** O atendimento é presencial: só a consulta online antiga traz a modalidade no nome. */
+export const nomeDaConsulta = (c, nomes = TIPO) => `${nomes[c.tipo]}${c.modalidade === 'online' ? ', online' : ''}`;
 /** situação: [texto, ícone, tom] */
 export const SITUACAO = {
   agendada: ['Agendada', 'i-calendario', ''], realizada: ['Realizada', 'i-ok', 'ok'], faltou: ['Faltou', 'i-aviso', 'aviso'],

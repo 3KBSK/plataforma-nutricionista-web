@@ -1,4 +1,6 @@
-# Requisitos do site da nutricionista
+# Requisitos
+
+> Mudou em 28/12/2026: atendimento só presencial no site (a teleconsulta continua no servidor, sem tela), pessoas de 19 a 59 anos, horários fixos por tipo de consulta e página de planos. Onde o texto abaixo disser outra coisa, vale esta nota.
 
 Pesquisa feita em 27/12/2026. Escopo: site público, agendamento, área do paciente e painel da nutricionista. HTML/CSS/JS puro, Node 24 + Express, SQLite local. Sem pagamento online e sem serviço externo obrigatório.
 Marcadores entre colchetes são dados que só a dona fornece (seção 8). **[decisão]** indica escolha minha, não exigência legal. Isto não substitui parecer jurídico.
@@ -196,10 +198,10 @@ Nada disso pode ser inventado. Enquanto faltar, mostrar o marcador em desenvolvi
 
 - `nome_profissional`*, `crn_regiao`*, `crn_numero`*, `email_contato`*, `contato_privacidade`* (nome e e-mail)
 - `whatsapp`, `telefone`, `endereco` (rua, número, bairro, cidade, UF, CEP), `link_mapa`, `instagram`, `dominio`
-- `foto_perfil`, `biografia`, `formacao`, `especialidade_registrada`, `publicos_atendidos`
+- `foto_perfil`, `biografia`, `formacao`, `especialidade_registrada`
 - `teleconsulta_ativa`, `cadastro_enutricionista` (sim/não), `termo_teleconsulta` (texto e versão), ferramenta de vídeo
 - `grade_semanal`, durações, intervalos, antecedência, prazo de cancelamento, prazo de entrega do plano
-- `valor_primeira`, `valor_retorno`, `exibir_valores`, `convenios`, CPF/CNPJ para privacidade e recibo
+- `preco_basico`, `preco_intermediario`, `preco_avancado`, `taxa_cancelamento`, `exibir_valores`, `convenios`, CPF/CNPJ para privacidade e recibo
 - Textos finais de privacidade e termos, revisados
 
 ## 9. Referências de produto

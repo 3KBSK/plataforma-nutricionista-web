@@ -37,32 +37,21 @@ Provável: **[HorizonX](https://horizonx.so)**, biblioteca comercial de componen
 | [NutriPlan](https://github.com/matheuskroska/NutriPlan) | Não declarada, só observar | Projeto brasileiro com agenda, paciente e plano | Confirma que as três partes convivem num só produto | Painel dominado por macronutrientes |
 | [Tabler](https://github.com/tabler/tabler) | MIT | Densidade boa para tela de trabalho | Alturas de linha e hierarquia do painel | Fileira de cartões de número com minigráfico |
 | [Phosphor Icons](https://github.com/phosphor-icons/core) | MIT | Família ampla, com panela, tigela e talheres | 61 ícones no sprite; base da grade dos utensílios | Misturar pesos ou outra família |
-| [Londrina](https://github.com/marcelommp/Londrina-Typeface) | OFL 1.1 | Letra brasileira de rua, com acentos completos | Títulos do site público | Texto pequeno, painel, número clínico |
-| [Asap](https://github.com/Omnibus-Type/Asap) | OFL 1.1 | Legível na tela, algarismos tabulares | Toda a interface | Usar itálico para destaque |
-| [linear() no MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear) | documentação | Mola em CSS puro | `--mola-botao` e `--mola-aba` | Biblioteca de animação para isso |
+| [Jost](https://github.com/indestructible-type/Jost) | OFL 1.1 | Geométrica, leve em tamanho grande | Títulos | Texto corrido |
+| [Nunito Sans](https://github.com/googlefonts/NunitoSans) | OFL 1.1 | Legível na tela, algarismos tabulares | Toda a interface | Usar itálico para destaque |
 
-As pesquisas públicas de alimentação usam medida caseira como linguagem corrente (concha, escumadeira, colher), por exemplo o [Guia Alimentar de bolso](https://www.fsp.usp.br/lcsoabcpaulista/wp-content/uploads/2021/08/guiadebolso2018.pdf) e a [lista da UFG](https://arquivos.sistemas.ufg.br/arquivos/202323520705d426578949a3badfbf988/Medidas_caseiras_atualizada.pdf). Vi esses documentos em resultados de busca, sem ler por inteiro; não tirei deles nenhuma equivalência em gramas. Daí saiu a assinatura do site.
+As pesquisas públicas de alimentação usam medida caseira como linguagem corrente (concha, escumadeira, colher), por exemplo o [Guia Alimentar de bolso](https://www.fsp.usp.br/lcsoabcpaulista/wp-content/uploads/2021/08/guiadebolso2018.pdf) e a [lista da UFG](https://arquivos.sistemas.ufg.br/arquivos/202323520705d426578949a3badfbf988/Medidas_caseiras_atualizada.pdf). Vi esses documentos em resultados de busca, sem ler por inteiro; não tirei deles nenhuma equivalência em gramas. As medidas caseiras aparecem no plano do paciente.
 
 ## Fotos
 
-Todas do Wikimedia Commons, baixadas para o projeto. Conferidas no olho, sem pessoas e sem embalagem de alimento. A placa de cartão e as caixas com marca que apareciam na foto do mercado ficaram fora do corte.
-
-| Arquivo | Original e autor | Licença | Alteração |
-|---|---|---|---|
-| `salada-*.webp` | [Side salad at Sainsbury's Low Hall, top view](https://commons.wikimedia.org/wiki/File:Side_salad_at_Sainsbury%27s_Low_Hall,_Chingford,_London_1_top_view.jpg), Acabashi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Recorte circular, luz corrigida, prato redesenhado em branco e folhas da própria foto repetidas em camadas para encher o prato |
-| `prato-calcada-*.webp` (sem uso desde 27/12) | [Feijoada à brasileira 3](https://commons.wikimedia.org/wiki/File:Feijoada_%C3%A0_brasileira_3.jpg), Wilfredo Rodríguez (Wilfredor) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Recorte circular, redução |
-| `feira-verduras-*.webp` (sem uso desde 27/12) | [Mercado Municipal (São Paulo) 02](https://commons.wikimedia.org/wiki/File:Mercado_Municipal_(S%C3%A3o_Paulo)_02.jpg), Wilfredo Rodríguez (Wilfredor) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Corte, redução |
-| `almoco-prato-vazio-*.webp` | [Arroz feijão salada frango frito e ovo frito](https://commons.wikimedia.org/wiki/File:Arroz_feij%C3%A3o_salada_frango_frito_e_ovo_frito,20221021_121356.jpg), Tet | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Redução |
-
-Crédito obrigatório na home: "Foto da salada: Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), modificada", com o nome ligando ao original. A versão modificada segue a mesma licença. É uma montagem: não apresentar como prato real de paciente.
+O site não usa fotos de banco. A única foto prevista é a da profissional, informada no painel.
 
 ## Fontes e desenhos
 
 | Arquivo | Origem | Licença |
 |---|---|---|
-| `fonts/londrina-solid-latin-400.woff2` | pacote `@fontsource/londrina-solid` 6.0.0, sem alteração | OFL 1.1, `fonts/OFL-LondrinaSolid.txt` |
-| `fonts/asap-latin-wght.woff2` | pacote `@fontsource-variable/asap` 6.0.1, sem alteração | OFL 1.1, `fonts/OFL-Asap.txt` |
+| `fonts/jost-latin-wght.woff2` | Jost, subconjunto latino, variável | OFL 1.1, `fonts/OFL-Jost.txt` |
+| `fonts/nunito-sans-latin-wght.woff2` | Nunito Sans, subconjunto latino, variável | OFL 1.1, `fonts/OFL-NunitoSans.txt` |
 | `icones.svg`, símbolos `i-*` | pacote `@phosphor-icons/core` 2.1.1, regular | MIT, `icones-LICENCA.txt` |
 | `icones.svg`, símbolos `m-*` | desenhados para este projeto | do projeto |
-| `frutas/*.svg`, `onda.svg` | desenhados para este projeto | do projeto |
 | `marca.svg`, `logo.svg`, `favicon.svg` | desenhados para este projeto; letras da Londrina Solid em curvas | do projeto |

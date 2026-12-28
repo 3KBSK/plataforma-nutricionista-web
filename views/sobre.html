@@ -3,25 +3,25 @@
 <head>
   <title>Sobre {{nome_profissional}}, nutricionista</title>
   <meta name="description" content="Conheça {{nome_profissional}}, nutricionista, CRN-{{crn_regiao}} {{crn_numero}}: formação e jeito de trabalhar.">
-  <meta name="theme-color" content="#175c3d">
+  <meta name="theme-color" content="#faf8f5">
   <!-- incluir: parciais/cabeca-publica.html -->
 </head>
 <body class="publico">
   <!-- incluir: parciais/cabecalho.html -->
   <main id="conteudo" tabindex="-1">
-    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Quem vai te atender</h1></div></header>
+    <header class="faixa-titulo"><div class="conteudo"><h1>Quem vai te atender</h1></div></header>
     <div class="corpo conteudo">
+      <div class="sobre">
+      <img class="foto-perfil" data-config="foto_perfil" src="{{foto_perfil}}" width="608" height="700" loading="lazy" alt="{{nome_profissional}}, nutricionista">
       <div class="texto">
-        <img class="foto-perfil" data-config="foto_perfil" src="{{foto_perfil}}" width="608" height="760" loading="lazy" alt="{{nome_profissional}}, nutricionista">
-        <p>Sou {{nome_profissional}}, nutricionista, inscrita no CRN-{{crn_regiao}} sob o nº {{crn_numero}}.</p>
+        <h2>{{nome_profissional}}</h2>
         <p class="linhas" data-config="biografia">{{biografia}}</p>
-        <p>Atendo adultos no consultório<span data-config="bairro cidade"> em {{bairro}}, {{cidade}}</span><span data-config="teleconsulta_ativa"> e por teleconsulta</span>. Trabalho com metas pequenas, revistas a cada retorno. Não entrego cardápio pronto: a comida da sua casa entra na conversa.</p>
+        <p>Sou nutricionista e atendo adultos no consultório<span data-config="bairro cidade"> em {{bairro}}, {{cidade}}</span>. Trabalho com metas pequenas, revistas a cada retorno. Não entrego cardápio pronto: a comida da sua casa entra na conversa.</p>
         <h2 data-config="formacao">Formação</h2>
         <p class="linhas" data-config="formacao">{{formacao}}</p>
         <p data-config="especialidade_registrada">Título registrado no conselho: {{especialidade_registrada}}</p>
-        <h2>Como confirmar meu registro</h2>
-        <p>Todo nutricionista precisa de inscrição ativa no conselho regional. Com meu nome ou o número CRN-{{crn_regiao}} {{crn_numero}}, você confere o registro na <a href="https://cnn.cfn.org.br/application/index/consulta-nacional" target="_blank" rel="noopener">Consulta Nacional de Nutricionistas</a>, do Conselho Federal de Nutrição.</p>
         <p><a class="botao botao-g" href="/agendar">Agendar consulta</a></p>
+      </div>
       </div>
     </div>
   </main>

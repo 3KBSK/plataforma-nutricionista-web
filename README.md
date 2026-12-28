@@ -2,9 +2,7 @@
 
 Site para nutricionistas com agendamento online, área do paciente e painel de atendimento. O visitante vê os horários livres antes de criar a conta, marca a consulta e depois acompanha o plano alimentar pelo próprio site.
 
-![Tela inicial do site, com o título, os botões de agendamento e o prato de salada que gira](docs/imagens/tela-inicial.png)
-
-![Laranja se descascando em um popup que mostra os nutrientes da fruta](docs/imagens/frutas.gif)
+![Página de agendamento, com o tipo de consulta, a faixa de dias e os horários livres e ocupados](docs/imagens/tela-inicial.png)
 
 <br>
 
@@ -14,11 +12,11 @@ O nome, o CRN, o endereço e os pacientes da demonstração são fictícios. Par
 
 Funcionalidades:
 
-- Agendamento, remarcação e cancelamento, com horários calculados a partir da grade da nutricionista
+- Agendamento, remarcação e cancelamento, com horários fixos por tipo de consulta ou calculados a partir da grade da nutricionista
 - Área do paciente com pré-consulta, plano alimentar e versão para impressão em A4
 - Painel com agenda, ficha do paciente, evolução, editor de plano e configuração do consultório
 - Rascunhos salvos sozinhos, com nova tentativa quando a internet volta
-- Frutas que se abrem ao clicar e mostram os nutrientes, com dados da tabela TACO
+- Página de planos de acompanhamento, com preço, desconto no Pix e parcelas calculados a partir do painel
 - Layout adaptável de 320 px a 1600 px
 
 <br>
@@ -33,7 +31,7 @@ Login: senhas com scrypt e segundo fator (TOTP) obrigatório para a nutricionist
 
 Segurança: a Content Security Policy não aceita scripts ou estilos embutidos no HTML. Toda leitura de dado de saúde fica registrada, sem o conteúdo.
 
-Regras da profissão: o site não tem depoimentos, promoções nem "antes e depois". O valor da consulta só pode ser exibido a partir de 23/01/2027, quando entra em vigor o novo código de ética do CFN.
+Regras da profissão: o site não tem depoimentos nem "antes e depois". Os preços dos planos só podem ser exibidos a partir de 23/01/2027, quando entra em vigor o novo código de ética do CFN.
 
 Acessibilidade: navegação por teclado, erros ligados aos campos e animações desligadas quando o sistema pede menos movimento.
 
@@ -42,13 +40,15 @@ Acessibilidade: navegação por teclado, erros ligados aos campos e animações 
 ## Como os horários são calculados
 
 ```
-horário livre = cabe na grade (duração + intervalo) e não cruza consulta nem bloqueio
+horário livre = a consulta cabe na janela de atendimento, e consulta + preparo da sala não cruza outra consulta nem bloqueio
 ```
 
-Com os valores padrão (primeira consulta de 60 min, retorno de 45 min e intervalo de 15 min), em uma manhã das 9h às 12h:
+Com os valores padrão (primeira consulta de 2 h, segunda de 1 h e 1 h de preparo da sala depois de cada uma), atendendo das 7h às 21h:
 
-- Primeira consulta: o último início possível é 10h45
-- Retorno: o último início possível é 11h00
+- Primeira consulta: começa às 7h, 10h, 13h ou 16h
+- Segunda consulta: começa às 7h, 9h, 11h, 13h, 15h ou 17h
+
+Os inícios são editados no painel. Sem eles, o site calcula um horário a cada 15 minutos. Horário já marcado continua à vista, em cinza e sem clique.
 
 Horários com menos de 12 horas de antecedência não aparecem. O paciente pode remarcar ou cancelar pelo site até 24 horas antes.
 
@@ -112,7 +112,7 @@ docs/         requisitos, instalação e imagens deste README
 
 ## Tecnologias
 
-HTML5, CSS3 e JavaScript, sem frameworks no front-end. Node.js 24, Express 5 e SQLite no servidor. Ícones Phosphor e fontes Londrina Solid e Asap, hospedadas no próprio projeto.
+HTML5, CSS3 e JavaScript, sem frameworks no front-end. Node.js 24, Express 5 e SQLite no servidor. Ícones Phosphor e fontes Jost e Nunito Sans, hospedadas no próprio projeto.
 
 <br>
 
@@ -120,4 +120,4 @@ HTML5, CSS3 e JavaScript, sem frameworks no front-end. Node.js 24, Express 5 e S
 
 Desenvolvido por Erik Garcia ([@3KBSK](https://github.com/3KBSK))
 
-As fontes usam a licença SIL OFL 1.1 ([Londrina Solid](public/assets/fonts/OFL-LondrinaSolid.txt) e [Asap](public/assets/fonts/OFL-Asap.txt)). A foto da salada é de Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), modificada, e aparece também no print acima. As demais fontes e licenças estão em [docs/referencias.md](docs/referencias.md).
+As fontes usam a licença SIL OFL 1.1 ([Jost](public/assets/fonts/OFL-Jost.txt) e [Nunito Sans](public/assets/fonts/OFL-NunitoSans.txt)). As demais licenças estão em [docs/referencias.md](docs/referencias.md).

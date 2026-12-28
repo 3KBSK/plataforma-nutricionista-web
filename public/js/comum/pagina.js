@@ -2,7 +2,6 @@
 import { $, $$ } from './dom.js';
 import { api, sessao } from './api.js';
 import { deslizante } from './deslizante.js';
-import './ima.js';
 import { podeSair } from './rascunho.js';
 import { falhou, ligarMenu, ocupar } from './ui.js';
 

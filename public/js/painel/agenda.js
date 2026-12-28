@@ -1,6 +1,6 @@
 import { $, $$, el } from '../comum/dom.js';
 import { api } from '../comum/api.js';
-import { MODALIDADE, SITUACAO, TIPO, diaDe, diaExtenso, diaMes, hora, segundaDe, semana, semanaCurta, somarDias } from '../comum/formato.js';
+import { SITUACAO, TIPO, diaDe, diaExtenso, diaMes, hora, nomeDaConsulta, segundaDe, semana, semanaCurta, somarDias } from '../comum/formato.js';
 import { deslizante } from '../comum/deslizante.js';
 import { carregar, menuDeOpcoes, situacao, vazio } from '../comum/ui.js';
 import { acoesDaConsulta, marcarConsulta } from './marcar.js';
@@ -45,7 +45,7 @@ function listaDoDia(x, { itens, bloqueios }, resumida) {
     consultas.map((c) => el('li', { classe: `linha-agenda${classe(c)}` },
       el('span', { classe: 'numeros' }, `${hora(c.inicio)} às ${hora(c.fim)}`),
       el('a', { classe: 'quem', href: `/painel/pacientes/${c.paciente.id}` }, c.paciente.nome),
-      el('span', {}, `${TIPO[c.tipo]}, ${MODALIDADE[c.modalidade].toLowerCase()}`),
+      el('span', {}, nomeDaConsulta(c)),
       c.situacao !== 'agendada' ? situacao(...SITUACAO[c.situacao])
         : c.pre_consulta_enviada ? situacao('Pré-consulta enviada', 'i-ok', 'ok') : situacao('Falta pré-consulta', 'i-relogio', 'aviso'),
       el('span', { classe: 'linha-acoes' }, menuDeOpcoes(`Ações da consulta de ${c.paciente.nome}, ${hora(c.inicio)}`, acoesDaConsulta(c, mostrar))))));

@@ -3,56 +3,41 @@
 <head>
   <title>Agendar consulta | {{nome_profissional}}, nutricionista</title>
   <meta name="description" content="Escolha o tipo de consulta, o dia e o horário livre. O cadastro só é pedido no fim.">
-  <meta name="theme-color" content="#175c3d">
+  <meta name="theme-color" content="#faf8f5">
   <!-- incluir: parciais/cabeca-publica.html -->
   <script type="module" src="/js/publico/agendar.js"></script>
 </head>
 <body class="publico">
   <!-- incluir: parciais/cabecalho.html -->
-  <main class="agendar conteudo" id="conteudo" tabindex="-1">
-    <h1>Agendar consulta</h1>
-    <noscript><p class="alerta"><span>Para agendar pelo site, ative o JavaScript. Se preferir, <a href="/contato">fale com o consultório</a>.</span></p></noscript>
-    <div class="agendar-grade" hidden>
-      <div class="passos-agendar">
-        <fieldset class="passo" id="passo-tipo" data-primeira="{{duracao_primeira}}" data-retorno="{{duracao_retorno}}">
-          <legend>Que consulta você quer?</legend>
-          <div class="tipos">
-            <label class="opcao"><input type="radio" name="tipo" value="primeira" checked><span><b>Primeira consulta</b><small>{{duracao_primeira}} minutos. Também para quem não vem há mais de 6 meses.</small></span></label>
-            <label class="opcao"><input type="radio" name="tipo" value="retorno"><span><b>Retorno</b><small>{{duracao_retorno}} minutos. Para quem se consultou nos últimos 6 meses.</small></span></label>
-          </div>
-          <div id="aviso-tipo" role="status"></div>
-        </fieldset>
-        <fieldset class="passo" id="passo-modalidade" data-config="teleconsulta_ativa">
-          <legend>Presencial ou online?</legend>
-          <div class="abas-trilho">
-            <label><input type="radio" name="modalidade" value="presencial" checked>Presencial</label>
-            <label><input type="radio" name="modalidade" value="online">Online</label>
-          </div>
-        </fieldset>
-        <section class="passo" aria-labelledby="t-horario">
-          <h2 id="t-horario">Escolha o dia e o horário</h2>
-          <div id="escolha"></div>
-        </section>
-        <section class="passo" id="passo-termo" aria-labelledby="t-termo" hidden>
-          <h2 id="t-termo">Termo da teleconsulta</h2>
-          <div class="termo" id="texto-termo" tabindex="0" role="region" aria-labelledby="t-termo"></div>
-          <div class="campo" data-campo="termo">
-            <label class="opcao" for="aceite-termo"><input id="aceite-termo" type="checkbox"><span>Li e aceito o termo da teleconsulta</span></label>
-          </div>
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo"><div class="conteudo"><h1>Agendar consulta</h1></div></header>
+    <div class="agendar conteudo">
+      <noscript><p class="alerta"><span>Para agendar pelo site, ative o JavaScript. Se preferir, <a href="/contato">fale com o consultório</a>.</span></p></noscript>
+      <div class="folha agendar-grade" hidden>
+        <div class="passos-agendar">
+          <fieldset class="passo" id="passo-tipo">
+            <legend>Que consulta você quer?</legend>
+            <div class="tipos">
+              <label><input type="radio" name="tipo" value="primeira" checked><b>Primeira consulta</b><small>{{tempo_primeira}}. Também para quem não vem há mais de 6 meses.</small></label>
+              <label><input type="radio" name="tipo" value="retorno"><b>Segunda consulta</b><small>{{tempo_retorno}}. Para quem se consultou nos últimos 6 meses.</small></label>
+            </div>
+            <div id="aviso-tipo" role="status"></div>
+          </fieldset>
+          <section class="passo" aria-labelledby="t-horario">
+            <h2 id="t-horario">Escolha o dia e o horário</h2>
+            <div id="escolha"></div>
+          </section>
+        </div>
+        <section class="resumo" id="resumo" aria-labelledby="t-resumo" tabindex="-1">
+          <h2 id="t-resumo">Sua consulta</h2>
+          <p id="resumo-dia" role="status">Escolha um horário.</p>
+          <p class="secundario" id="resumo-aviso" hidden>O horário só fica reservado depois que você confirmar.</p>
+          <div id="resumo-erro"></div>
+          <div class="acoes" id="resumo-acoes"></div>
+          <button class="botao botao-3" type="button" id="resumo-mudar">Mudar dia, horário ou tipo</button>
+          <p class="metadado detalhe">Você pode remarcar ou cancelar pelo site até {{cancelamento_horas}} horas antes. Depois desse prazo, é cobrada uma taxa de cancelamento<span data-config="taxa_cancelamento"> de {{taxa_cancelamento}}</span>.</p>
         </section>
       </div>
-      <aside class="folha resumo" id="resumo" aria-labelledby="t-resumo" tabindex="-1">
-        <h2 id="t-resumo">Sua consulta</h2>
-        <div role="status">
-          <p class="resumo-dia" id="resumo-dia">Escolha um horário</p>
-          <p class="secundario" id="resumo-tipo"></p>
-        </div>
-        <p class="secundario" id="resumo-aviso" hidden>O horário só fica reservado depois que você confirmar.</p>
-        <div id="resumo-erro"></div>
-        <div class="acoes" id="resumo-acoes"></div>
-        <button class="botao botao-3" type="button" id="resumo-mudar">Mudar dia, horário ou tipo</button>
-        <p class="metadado detalhe">Você pode remarcar ou cancelar pelo site até {{cancelamento_horas}} horas antes.</p>
-      </aside>
     </div>
   </main>
   <!-- incluir: parciais/local.html -->

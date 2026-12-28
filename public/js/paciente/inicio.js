@@ -1,6 +1,6 @@
 import { $, desenho, el } from '../comum/dom.js';
 import { api } from '../comum/api.js';
-import { MODALIDADE, SITUACAO, TIPO, dataLonga, diaExtenso, hora, quando } from '../comum/formato.js';
+import { SITUACAO, TIPO_SITE, dataLonga, diaExtenso, hora, nomeDaConsulta, quando } from '../comum/formato.js';
 import { alerta, aviso, carregar, dialogo, localDaConsulta, situacao, vazio } from '../comum/ui.js';
 import { refeicao } from '../comum/plano.js';
 
@@ -23,7 +23,7 @@ function cartaoConsulta(c, termo) {
   const faltaTermo = c.modalidade === 'online' && !termo.aceito;
   return el('div', { classe: 'folha proxima' },
     el('div', {}, el('p', { classe: 'proxima-dia' }, diaExtenso(c.inicio)), el('p', { classe: 'proxima-dia' }, `${hora(c.inicio)} às ${hora(c.fim)}`)),
-    el('p', { classe: 'situacao' }, desenho(c.modalidade === 'online' ? 'i-video' : 'i-calendario'), `${TIPO[c.tipo]}, ${MODALIDADE[c.modalidade].toLowerCase()}`),
+    el('p', { classe: 'situacao' }, desenho(c.modalidade === 'online' ? 'i-video' : 'i-calendario'), nomeDaConsulta(c, TIPO_SITE)),
     c.modalidade === 'presencial' && localDaConsulta(),
     faltaTermo && alerta('aviso', el('p', {}, 'Para a consulta online, leia e aceite o termo da teleconsulta.'),
       el('button', { type: 'button', classe: 'botao', click: () => aceitarTermo(termo) }, 'Ler o termo')),
@@ -76,7 +76,7 @@ function desenhar(d) {
         el('p', {}, pre === 'reaberta' ? 'A nutricionista pediu para você revisar as respostas.' : 'Suas respostas ajudam a aproveitar melhor o tempo da consulta.'),
         el('a', { classe: 'botao botao-2', href: '/minha-area/pre-consulta' }, pre === 'nenhuma' ? 'Responder' : 'Continuar'))),
       historico.length > 0 && el('section', { classe: 'bloco' }, el('h2', {}, 'Histórico de consultas'), el('ul', { classe: 'lista' },
-        historico.map((c) => el('li', {}, el('div', {}, el('b', {}, dataLonga(c.inicio)), el('span', { classe: 'metadado' }, `${TIPO[c.tipo]}, ${MODALIDADE[c.modalidade].toLowerCase()}`)),
+        historico.map((c) => el('li', {}, el('div', {}, el('b', {}, dataLonga(c.inicio)), el('span', { classe: 'metadado' }, nomeDaConsulta(c, TIPO_SITE))),
           situacao(...SITUACAO[c.situacao]))))),
       pre === 'enviada' && el('p', {}, situacao('Pré-consulta enviada', 'i-ok', 'ok')))));
 }

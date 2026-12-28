@@ -4,7 +4,7 @@ import path from 'node:path';
 import express from 'express';
 
 const PUBLICAS = {
-  '/': 'inicio', '/sobre': 'sobre', '/atendimento': 'atendimento', '/duvidas': 'duvidas',
+  '/': 'inicio', '/sobre': 'sobre', '/atendimento': 'atendimento', '/planos': 'planos', '/duvidas': 'duvidas',
   '/contato': 'contato', '/agendar': 'agendar', '/privacidade': 'privacidade', '/termos': 'termos',
   '/verificar': 'verificar', '/entrar': 'entrar', '/criar-conta': 'criar-conta', '/definir-senha': 'definir-senha',
 };

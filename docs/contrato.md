@@ -36,8 +36,8 @@ JSON em `snake_case`. Datas e horas em ISO UTC (`2027-01-10T12:00:00.000Z`); dia
 CSRF: cookie `SameSite=Lax; HttpOnly` (`Secure` em produção) + toda escrita exige `Content-Type: application/json` e `Origin` igual ao do site. Campos desconhecidos são recusados (400). CSP sem `unsafe-inline`: nada de `<script>`, `<style>`, `style=""` ou `onclick` inline.
 
 ### Público e auth
-- `GET /api/config` → `{ nome_profissional, crn_regiao, crn_numero, whatsapp, cidade, teleconsulta_ativa, exibir_valores, valor_primeira?, valor_retorno?, cancelamento_horas, duracao_primeira, duracao_retorno, versao_privacidade, versao_termo_teleconsulta }`
-- `GET /api/horarios?tipo=primeira|retorno&modalidade=presencial|online&de=AAAA-MM-DD&dias=7` (máx. 14) → `{ dias: [{ dia, horarios: [inicio_iso] }], proximo_dia_livre }`
+- `GET /api/config` → `{ nome_profissional, crn_regiao, crn_numero, whatsapp, cidade, teleconsulta_ativa, exibir_valores, cancelamento_horas, duracao_primeira, duracao_retorno, versao_privacidade, versao_termo_teleconsulta }`
+- `GET /api/horarios?tipo=primeira|retorno&modalidade=presencial|online&de=AAAA-MM-DD&dias=7` (máx. 28) → `{ dias: [{ dia, horarios: [inicio_iso], ocupados: [inicio_iso] }], proximo_dia_livre }`
 - `GET /api/verificar?codigo=` → `{ valido, publicado_em, versao, nome_profissional, crn }`
 - `GET /api/auth/eu` → `{ usuario: null | {id,nome,email,papel} }`
 - `POST /api/auth/criar-conta` `{ nome, nome_social?, email, telefone, nascimento, senha, aceite_privacidade: true, aceita_comunicacoes }` → 201 `{ usuario }` com sessão. E-mail repetido: 409 `conta_nao_criada` com mensagem genérica "Não foi possível criar a conta com estes dados. Se você já tem conta, entre ou fale com o consultório."
