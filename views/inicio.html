@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>{{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Consulta de nutrição clínica com plano escrito em medidas caseiras. Veja os horários livres e agende pelo site.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+  <link rel="stylesheet" href="/css/frutas.css">
+  <script type="module" src="/js/publico/inicio.js"></script>
+  <script type="module" src="/js/publico/frutas.js"></script>
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <section class="hero campo-verde">
+      <div class="hero-texto conteudo">
+        <h1>Seu plano começa no prato que você já come</h1>
+        <p>Consulta de nutrição<span data-config="cidade"> em {{cidade}}</span><span data-config="teleconsulta_ativa"> e online</span>. O plano parte da sua comida, dos seus horários e dos seus exames.</p>
+        <div class="acoes">
+          <a class="botao botao-g" href="/agendar">Agendar consulta</a>
+          <a class="botao botao-2 botao-g" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="hero-prato">
+        <p class="prato-dica" id="prato-dica" aria-hidden="true" hidden>Gire o prato<svg viewBox="0 0 44 32"><path d="M4 24C10 8 24 4 38 12M38 12l-9-1M38 12l-3 8"/></svg></p>
+        <div class="prato">
+          <img id="prato" src="/assets/img/salada-1400.webp" srcset="/assets/img/salada-800.webp 800w, /assets/img/salada-1400.webp 1400w" sizes="(max-width: 859px) 118vw, (max-width: 1343px) 64vw, 860px" width="1400" height="1400" fetchpriority="high" draggable="false" alt="Prato cheio de salada visto de cima, com folhas verdes e roxas, tomate-cereja e pepino">
+        </div>
+      </div>
+      <p class="credito conteudo">Foto da salada: <a href="https://commons.wikimedia.org/wiki/File:Side_salad_at_Sainsbury%27s_Low_Hall,_Chingford,_London_1_top_view.jpg">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, modificada</p>
+    </section>
+
+    <section class="secao conteudo duas" aria-labelledby="t-medida">
+      <div>
+        <h2 id="t-medida">É assim que seu plano vai ser escrito</h2>
+        <p><span class="so-largo">Ao lado</span><span class="so-estreito">Abaixo</span>, um almoço de exemplo. Em vez de gramas, ele usa a concha, a colher e o copo da sua cozinha. Toque em Trocar para ver uma substituição.</p>
+      </div>
+      <div>
+      <p class="exemplo-aba">Exemplo</p>
+      <div class="folha refeicao-exemplo">
+        <h3>Um almoço, no plano de uma paciente fictícia</h3>
+        <ul class="medidas" id="trocas">
+          <li class="medida">
+            <svg class="utensilio" aria-hidden="true"><use href="/assets/icones.svg#m-colher-sopa"></use></svg>
+            <div class="medida-texto"><strong>4 colheres de sopa</strong><span class="medida-alimento">arroz</span></div>
+          </li>
+          <li class="medida">
+            <svg class="utensilio" aria-hidden="true"><use href="/assets/icones.svg#m-concha"></use></svg>
+            <div class="medida-texto"><strong>1 concha média</strong><span class="medida-alimento">feijão-preto, com caldo</span></div>
+            <details class="troca">
+              <summary aria-label="Trocar o feijão-preto">Trocar</summary>
+              <ul class="opcoes">
+                <li data-medida="1 concha média" data-alimento="feijão-carioca">feijão-carioca, 1 concha média</li>
+                <li data-medida="1 concha média" data-alimento="lentilha">lentilha, 1 concha média</li>
+              </ul>
+            </details>
+          </li>
+          <li class="medida">
+            <svg class="utensilio" aria-hidden="true"><use href="/assets/icones.svg#m-pegador"></use></svg>
+            <div class="medida-texto"><strong>1 pegador</strong><span class="medida-alimento">couve refogada</span></div>
+            <details class="troca">
+              <summary aria-label="Trocar a couve refogada">Trocar</summary>
+              <ul class="opcoes">
+                <li data-medida="1 pegador" data-alimento="repolho refogado">repolho refogado, 1 pegador</li>
+              </ul>
+            </details>
+          </li>
+          <li class="medida">
+            <svg class="utensilio" aria-hidden="true"><use href="/assets/icones.svg#m-unidade"></use></svg>
+            <div class="medida-texto"><strong>1 unidade</strong><span class="medida-alimento">laranja</span></div>
+            <details class="troca">
+              <summary aria-label="Trocar a laranja">Trocar</summary>
+              <ul class="opcoes">
+                <li data-medida="1 fatia" data-alimento="mamão">mamão, 1 fatia</li>
+              </ul>
+            </details>
+          </li>
+          <li class="medida">
+            <svg class="utensilio" aria-hidden="true"><use href="/assets/icones.svg#m-copo"></use></svg>
+            <div class="medida-texto"><strong>1 copo americano</strong><span class="medida-alimento">água</span></div>
+          </li>
+        </ul>
+        <p class="so-leitor" role="status" id="trocado"></p>
+        <p class="metadado">As quantidades do seu plano são definidas na consulta.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="secao secao-segue conteudo" aria-labelledby="t-quem" data-config="publicos_atendidos">
+      <h2 id="t-quem">Para quem é a consulta</h2>
+      <p class="lista-publicos" data-lista>{{publicos_atendidos}}</p>
+    </section>
+
+    <section class="secao secao-segue conteudo" id="como-funciona" aria-labelledby="t-como">
+      <h2 id="t-como">Como funciona</h2>
+      <ol class="passos">
+        <li>Você escolhe o horário e responde à pré-consulta.</li>
+        <li>Na consulta, conversamos sobre rotina, saúde e preferências, e faço a avaliação nutricional.</li>
+        <li>Seu plano fica na área do paciente, com substituições.</li>
+        <li>No retorno, revisamos o que funcionou e ajustamos o resto.</li>
+      </ol>
+    </section>
+
+    <!-- incluir: parciais/frutas.html -->
+
+    <section class="secao conteudo" aria-labelledby="t-modos">
+      <h2 id="t-modos"><span data-config="teleconsulta_ativa">Presencial ou online</span><span data-config-sem="teleconsulta_ativa">A consulta presencial</span></h2>
+      <div class="modos">
+        <section>
+          <h3>Presencial</h3>
+          <dl>
+            <div><dt>Medidas</dt><dd>Faço as medidas corporais no consultório.</dd></div>
+            <div><dt>Onde</dt><dd><span data-config="endereco">{{endereco}}<span data-config="bairro">, {{bairro}}</span><span data-config="cidade">, {{cidade}}</span></span> <a href="/contato">Como chegar</a></dd></div>
+            <div><dt>O que preparar</dt><dd>Exames recentes, lista de remédios e suplementos.</dd></div>
+          </dl>
+        </section>
+        <section data-config="teleconsulta_ativa">
+          <h3>Online</h3>
+          <dl>
+            <div><dt>Medidas</dt><dd>São informadas por você. Se o seu caso pedir avaliação presencial, eu aviso.</dd></div>
+            <div><dt>Onde</dt><dd>Por vídeo, de um lugar reservado e com boa conexão.</dd></div>
+            <div><dt>O que preparar</dt><dd>O mesmo, mais peso e altura, se souber.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="secao secao-segue conteudo duas" aria-labelledby="t-sobre">
+      <div class="retrato">
+        <img data-config-sem="foto_perfil" src="/assets/img/almoco-prato-vazio-800.webp" srcset="/assets/img/almoco-prato-vazio-800.webp 800w, /assets/img/almoco-prato-vazio-1600.webp 1600w" sizes="(max-width: 859px) 90vw, 480px" width="1600" height="1073" loading="lazy" alt="Mesa de almoço com arroz, feijão, carne com ovo, salada e um prato vazio à espera">
+        <img class="foto-perfil" data-config="foto_perfil" src="{{foto_perfil}}" width="800" height="1000" loading="lazy" alt="{{nome_profissional}}, nutricionista">
+      </div>
+      <div class="texto">
+        <h2 id="t-sobre">A comida da sua casa entra na conversa</h2>
+        <p>Sou {{nome_profissional}}, nutricionista. Trabalho com metas pequenas, revistas a cada retorno. Não entrego cardápio pronto.</p>
+        <div class="acoes"><a class="botao botao-2" href="/sobre" data-ima>Conhecer meu trabalho</a></div>
+      </div>
+    </section>
+
+    <section class="secao secao-verde campo-verde" aria-labelledby="t-horarios">
+      <div class="conteudo duas">
+        <div>
+          <h2 id="t-horarios">Veja os horários livres</h2>
+          <p>Estes são para a primeira consulta presencial. Você pode remarcar pela área do paciente até {{cancelamento_horas}} horas antes.</p>
+          <div class="acoes"><a class="botao botao-2 botao-g" href="/agendar">Ver todas as opções</a></div>
+        </div>
+        <div class="folha" id="horarios">
+          <div data-escolha><noscript><p>Para ver os horários, ative o JavaScript ou <a href="/contato">fale com o consultório</a>.</p></noscript></div>
+          <div class="acoes" hidden><button class="botao botao-g botao-largo" type="button"></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

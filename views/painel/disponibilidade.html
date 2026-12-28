@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Disponibilidade | Painel</title>
+  <!-- incluir: parciais/cabeca-painel.html -->
+  <script type="module" src="/js/painel/disponibilidade.js"></script>
+</head>
+<body class="painel">
+  <!-- incluir: parciais/navegacao-painel.html -->
+  <main class="painel-conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="alerta">O painel precisa de JavaScript.</p></noscript>
+    <div class="painel-topo"><h1>Disponibilidade</h1></div>
+    <div class="painel-duas">
+      <section aria-labelledby="t-grade"><h2 id="t-grade">Horários da semana</h2><p class="secundario">Mudar a grade não altera consultas já marcadas.</p><div id="grade"></div></section>
+      <section aria-labelledby="t-bloqueios"><h2 id="t-bloqueios">Bloqueios</h2><p class="secundario">Férias, feriados e compromissos. O período some dos horários livres.</p><div id="bloqueios"></div></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Atendimento | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Como são a primeira consulta e o retorno, o que levar e como funciona a teleconsulta.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Como é a consulta</h1></div></header>
+    <div class="corpo conteudo">
+      <div class="texto">
+        <h2>Primeira consulta, {{duracao_primeira}} minutos</h2>
+        <p>Conversamos sobre histórico de saúde, rotina, sono, exames e relação com a comida. Faço a avaliação nutricional e definimos as primeiras metas.</p>
+        <h2>Retorno, {{duracao_retorno}} minutos</h2>
+        <p>Revisamos as metas, atualizamos medidas quando fizer sentido e ajustamos o plano.</p>
+        <h2>O que levar</h2>
+        <p>Exames recentes, lista de remédios e suplementos e, se puder, anotações do que comeu em três dias.</p>
+        <h2 id="teleconsulta" data-config="teleconsulta_ativa">Teleconsulta</h2>
+        <p data-config="teleconsulta_ativa">Escolha um lugar reservado e com boa conexão. Antes da primeira teleconsulta, você lê e aceita o termo de consentimento. A consulta não pode ser gravada nem por mim nem por você.</p>
+        <p data-config="teleconsulta_ativa cadastro_enutricionista">Meu cadastro no e-Nutricionista pode ser consultado no site do CFN.</p>
+        <h2>Valores</h2>
+        <ul data-config="exibir_valores">
+          <li data-config="valor_primeira">Primeira consulta: {{valor_primeira}}</li>
+          <li data-config="valor_retorno">Retorno: {{valor_retorno}}</li>
+        </ul>
+        <p data-config-sem="exibir_valores">Para saber o valor da consulta, <a href="/contato">fale comigo</a>.</p>
+        <h2>Limites</h2>
+        <p>A consulta de nutrição não substitui atendimento médico. Em uma emergência, ligue <a href="tel:192">192</a> (SAMU).</p>
+        <p><a class="botao botao-g" href="/agendar">Ver horários livres</a></p>
+      </div>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

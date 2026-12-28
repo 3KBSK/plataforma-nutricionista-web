@@ -1,0 +1,216 @@
+/* Tokens do site. Decisoes e contrastes em DESIGN.md. Importar antes de qualquer outro CSS. */
+
+@font-face {
+  font-family: "Londrina Solid";
+  src: url("/assets/fonts/londrina-solid-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Asap";
+  src: url("/assets/fonts/asap-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Neutros: louca com um fio de verde */
+  --louca-0: #ffffff;
+  --louca-50: #f5f8f4;
+  --louca-100: #e9efe8;
+  --louca-200: #dbe4da;
+  --louca-300: #c4d0c5;
+  --louca-500: #76887b;
+  --louca-600: #5a6c60;
+  --louca-700: #44574b;
+  --louca-900: #13251b;
+
+  /* Primaria: couve. Cor de campo e de clique */
+  --couve: #175c3d;
+  --couve-escuro: #0f452d;
+  --couve-claro: #dfeee1;
+
+  /* Posicao: broto. Onde voce esta */
+  --broto: #cde58c;
+  --broto-claro: #ecf6d2;
+
+  /* Secundaria: goiaba. Conteudo dos utensilios e detalhe pequeno */
+  --goiaba: #f6a88f;
+  --goiaba-claro: #fde6dd;
+  --goiaba-texto: #9c3a20;
+
+  /* Apelidos antigos: nao usar em codigo novo */
+  --maracuja: var(--broto);
+  --maracuja-claro: var(--broto-claro);
+  --roxinho: var(--couve);
+  --roxinho-escuro: var(--couve-escuro);
+  --roxinho-claro: var(--couve-claro);
+
+  /* Superficies */
+  --fundo: var(--louca-50);
+  --superficie-escura: var(--louca-900);
+
+  /* Semanticas: texto sobre o fundo do par. Sucesso e azulado para nao virar botao */
+  --sucesso: #0b6270;
+  --sucesso-fundo: #dff1f4;
+  --aviso: #744a00;
+  --aviso-fundo: #fcefcf;
+  --erro: #b3202c;
+  --erro-fundo: #fce8e8;
+  --info: #3a4f8c;
+  --info-fundo: #e9edf8;
+
+  /* Tipografia */
+  --fonte-cartaz: "Londrina Solid", "Arial Narrow", sans-serif;
+  --fonte-texto: "Asap", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-30: 1.875rem;
+  --t-cartaz-3: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);   /* 28 a 36 */
+  --t-cartaz-2: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);       /* 36 a 56 */
+  --t-cartaz-1: clamp(3rem, 1.9rem + 4.7vw, 6rem);          /* 48 a 96 */
+
+  --lh-cartaz: 0.98;
+  --lh-titulo: 1.2;
+  --lh-ui: 1.35;
+  --lh-texto: 1.6;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+
+  /* Espaco: base 4px */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.25rem;
+  --e-6: 1.5rem;
+  --e-8: 2rem;
+  --e-10: 2.5rem;
+  --e-12: 3rem;
+  --e-16: 4rem;
+  --e-20: 5rem;
+  --e-24: 6rem;
+  --e-32: 8rem;
+
+  --margem-pagina: clamp(1.25rem, 5vw, 4rem);
+  --secao: clamp(4rem, 9vw, 8rem);
+  --largura-site: 80rem;
+  --largura-painel: 90rem;
+  --largura-texto: 38rem;
+  --lateral-painel: 15rem;
+
+  /* Raios */
+  --r-1: 4px;
+  --r-2: 8px;   /* botao, campo, horario */
+  --r-3: 14px;  /* folha, painel, dialogo */
+  --r-total: 999px; /* so prato, avatar e ponto de situacao */
+
+  /* Alturas */
+  --h-controle: 2.75rem;    /* 44 */
+  --h-controle-g: 3.25rem;  /* 52 */
+  --h-controle-p: 2.25rem;  /* 36, so no painel com ponteiro fino */
+  --h-topo: 4.5rem;
+
+  /* Elevacao: so para o que flutua */
+  --sombra-flutua: 0 8px 28px rgb(19 37 27 / 0.18);
+
+  /* Movimento. As molas viram a curva comum onde linear() nao existe. */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --mola-botao: var(--curva);
+  --mola-aba: var(--curva);
+  --rapido: 140ms;
+  --medio: 220ms;
+  --aba: 320ms;
+  --mola: 420ms;
+  --prato: 900ms;
+  --agua: 700ms;    /* horario enchendo */
+  --casca: 620ms;   /* cada parte da fruta abrindo */
+
+  --z-topo: 10;
+  --z-dialogo: 100;
+  --z-aviso: 200;
+}
+
+/* Contexto claro: vale na pagina e volta a valer dentro de folha e dialogo */
+:root,
+.folha,
+.dialogo {
+  --superficie: var(--louca-0);
+  --superficie-2: var(--louca-100);
+  --linha: var(--louca-200);        /* divisoria decorativa */
+  --borda-campo: var(--louca-500);  /* contorno de controle, 3:1 ou mais */
+  --texto: var(--louca-900);
+  --texto-2: var(--louca-700);
+  --texto-3: var(--louca-600);      /* so metadado */
+  --texto-inverso: var(--louca-0);
+  --texto-inverso-2: var(--louca-300);
+  --acao: var(--couve);
+  --acao-hover: var(--couve-escuro);
+  --acao-fundo: var(--couve-claro);
+  --selecao: var(--broto);
+  --selecao-fundo: var(--broto-claro);
+  --selecao-texto: var(--louca-900);
+  --foco: 0 0 0 2px var(--louca-0), 0 0 0 5px var(--louca-900);
+  --foco-escuro: 0 0 0 2px var(--louca-900), 0 0 0 5px var(--broto);
+}
+
+.folha,
+.dialogo {
+  color: var(--texto);
+}
+
+/* Contexto verde: hero, cabecalho, faixa das frutas, fechamento. Os mesmos nomes, invertidos */
+.campo-verde {
+  --texto: var(--louca-0);
+  --texto-2: var(--couve-claro);
+  --texto-3: var(--couve-claro);
+  --texto-inverso: var(--couve-escuro);
+  --acao: var(--louca-0);
+  --acao-hover: var(--couve-claro);
+  --acao-fundo: rgb(255 255 255 / 0.14); /* cartao que desliza no menu */
+  --superficie-2: var(--couve-escuro);
+  --linha: rgb(255 255 255 / 0.22);
+  --borda-campo: var(--couve-claro);
+  --foco: 0 0 0 2px var(--couve-escuro), 0 0 0 5px var(--louca-0);
+  background: var(--couve);
+  color: var(--texto);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --mola-botao: linear(0, 0.103, 0.331, 0.589, 0.815, 0.98, 1.079, 1.122, 1.123, 1.101, 1.069, 1.038, 1.012, 0.996, 0.987, 0.984, 0.986, 0.989, 0.993, 0.997, 1);
+    --mola-aba: linear(0, 0.06, 0.197, 0.36, 0.52, 0.66, 0.775, 0.862, 0.925, 0.968, 0.995, 1.011, 1.018, 1.02, 1.019, 1.016, 1.013, 1.01, 1.007, 1.005, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rapido: 1ms;
+    --medio: 1ms;
+    --aba: 1ms;
+    --mola: 1ms;
+    --prato: 1ms;
+    --agua: 1ms;
+    --casca: 1ms;
+  }
+}
+
+@media print {
+  :root {
+    --fundo: #ffffff;
+    --superficie-2: #ffffff;
+    --selecao-fundo: #ffffff;
+  }
+}

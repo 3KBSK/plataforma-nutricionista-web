@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Plano alimentar | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Área do paciente.">
+  <!-- incluir: parciais/cabeca-paciente.html -->
+  <script type="module" src="/js/paciente/plano.js"></script>
+</head>
+<body class="paciente">
+  <!-- incluir: parciais/cabecalho-paciente.html -->
+  <main class="conteudo pagina" id="conteudo" tabindex="-1">
+    <noscript><p class="alerta">Esta área precisa de JavaScript para mostrar seus dados.</p></noscript>
+    <div id="area"></div>
+    <footer class="plano-pe so-impresso">
+      <p>{{nome_profissional}}, nutricionista, CRN-{{crn_regiao}} {{crn_numero}}</p>
+      <p><span data-config="endereco">{{endereco}}<span data-config="cidade">, {{cidade}}</span>. </span><span data-config="telefone">{{telefone}}. </span><span data-config="email_contato">{{email_contato}}</span></p>
+      <p id="pe-codigo"></p>
+    </footer>
+  </main>
+</body>
+</html>

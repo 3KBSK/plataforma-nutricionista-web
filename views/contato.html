@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Contato | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Endereço, horários de atendimento, WhatsApp e e-mail do consultório.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Fale com o consultório</h1></div></header>
+    <div class="corpo conteudo">
+      <div class="texto">
+        <ul class="contatos">
+          <li data-config="whatsapp"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-whatsapp"></use></svg><div><b>WhatsApp</b><a href="https://wa.me/{{whatsapp}}?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20uma%20consulta." rel="noopener">Abrir conversa</a></div></li>
+          <li data-config="telefone"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-telefone"></use></svg><div><b>Telefone</b><a href="tel:{{telefone}}">{{telefone}}</a></div></li>
+          <li data-config="email_contato"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-email"></use></svg><div><b>E-mail</b><a href="mailto:{{email_contato}}">{{email_contato}}</a></div></li>
+          <li data-config="endereco"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-local"></use></svg><div><b>Endereço</b><!-- incluir: parciais/endereco.html --></div></li>
+          <li data-config="horario_atendimento"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-relogio"></use></svg><div><b>Atendimento</b><span class="linhas">{{horario_atendimento}}</span></div></li>
+        </ul>
+        <div class="alerta alerta-aviso"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-escudo"></use></svg><div><p>Não envie exames nem detalhes de saúde por mensagem. Use a <a href="/minha-area/pre-consulta">pré-consulta na área do paciente</a>.</p></div></div>
+        <p>Para marcar ou remarcar, o caminho mais rápido é <a href="/agendar">ver os horários livres</a>.</p>
+      </div>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

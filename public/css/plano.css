@@ -1,0 +1,41 @@
+/* Plano alimentar: usado pelo paciente, na prévia do painel e na impressão. */
+.plano-topo { display: grid; gap: var(--e-3); margin-bottom: var(--e-8); }
+.plano-notas { display: grid; gap: var(--e-5); margin-bottom: var(--e-8); max-width: var(--largura-texto); }
+.plano-notas h2, .plano-notas h3 { font-size: var(--t-18); margin-bottom: var(--e-1); }
+.plano-valores { display: flex; flex-wrap: wrap; gap: var(--e-3) var(--e-8); }
+.refeicao { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding-block: var(--e-6) var(--e-2); border-top: 1px solid var(--linha); }
+.folha:has(> .refeicao, > * > .refeicao) { max-width: 56rem; }
+.metadado + .refeicao { margin-top: var(--e-3); }
+.refeicao:first-child { border-top: 0; padding-top: 0; }
+.refeicao-hora { font-size: var(--t-20); font-weight: var(--peso-forte); line-height: 1.8rem; font-variant-numeric: tabular-nums; }
+.refeicao h2, .refeicao h3 { font-size: var(--t-24); }
+.refeicao-obs { color: var(--texto-2); margin-top: var(--e-1); }
+.refeicao .medida .utensilio { width: 48px; height: 48px; }
+.refeicao .medida { grid-template-columns: 48px minmax(0, 1fr) auto; }
+.refeicao .medida:has(details) { padding-bottom: var(--e-1); }
+.refeicao .medida details p { padding-bottom: var(--e-3); white-space: pre-line; }
+.plano-pe { margin-top: var(--e-6); padding-top: var(--e-4); border-top: 1px solid var(--linha); }
+.plano-pe strong { font-variant-numeric: tabular-nums; }
+.so-impresso { display: none; }
+@media (max-width: 599px) { .refeicao { grid-template-columns: minmax(0, 1fr); } .refeicao-hora { font-size: var(--t-16); line-height: var(--lh-ui); color: var(--texto-2); } }
+
+@media print {
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  body { background: var(--superficie); font-size: 11pt; display: block; padding: 0 !important; }
+  .so-tela, .faixa-demo, .topo-paciente, .avisos, .pular { display: none !important; }
+  .so-impresso { display: block; }
+  .conteudo { width: 100%; padding: 0 !important; }
+  .folha { border: 0; padding: 0; }
+  .refeicao { padding-block: 4mm 1mm; grid-template-columns: 20mm minmax(0, 1fr); }
+  .refeicao, .plano-notas > *, .medida, .plano-pe { break-inside: avoid; }
+  .medida { padding: 2mm 0; }
+  .medida strong { font-size: 11pt; }
+  .refeicao h2 { font-size: 13pt; }
+  .refeicao .medida { grid-template-columns: 9mm minmax(0, 1fr) auto; column-gap: 4mm; }
+  .refeicao .medida .utensilio { width: 9mm; height: 9mm; fill: none; }
+  .medida details { font-size: 10pt; }
+  .medida summary { min-height: 0; color: var(--texto); font-weight: 500; }
+  .medida summary .icone { display: none; }
+  .refeicao .medida details p { padding: 0; }
+  a { color: inherit; text-decoration: none; }
+}

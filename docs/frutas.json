@@ -1,0 +1,375 @@
+{
+  "fontes": [
+    {
+      "id": "taco",
+      "nome": "TACO, 4ª edição revisada e ampliada (NEPA/UNICAMP, 2011)",
+      "url": "https://www.nepa.unicamp.br/publicacoes/tabela-taco-pdf/"
+    },
+    {
+      "id": "ibge",
+      "nome": "IBGE, POF 2008-2009: Tabela de medidas referidas para os alimentos consumidos no Brasil",
+      "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv50000.pdf"
+    },
+    {
+      "id": "embrapa",
+      "nome": "Embrapa e CEAGESP, Recomendações para compras, armazenamento e consumo de frutas e hortaliças",
+      "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122781/1/P-Recomendacoes-para-compras-armazenamento-e-consumo-....pdf"
+    }
+  ],
+  "frutas": [
+    {
+      "id": "laranja",
+      "nome": "Laranja",
+      "variedade": "Laranja, pêra, crua",
+      "porcao_base": "100 g",
+      "medida_caseira": {
+        "descricao": "1 unidade média",
+        "gramas": 180,
+        "fonte": "ibge"
+      },
+      "nutrientes": [
+        {
+          "chave": "energia",
+          "nome": "Energia",
+          "valor": 37,
+          "unidade": "kcal",
+          "exibir": "37 kcal",
+          "fonte": "taco"
+        },
+        {
+          "chave": "carboidrato",
+          "nome": "Carboidrato",
+          "valor": 8.9,
+          "unidade": "g",
+          "exibir": "8,9 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "fibra",
+          "nome": "Fibra",
+          "valor": 0.8,
+          "unidade": "g",
+          "exibir": "0,8 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "proteina",
+          "nome": "Proteína",
+          "valor": 1,
+          "unidade": "g",
+          "exibir": "1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "gordura",
+          "nome": "Gordura",
+          "valor": 0.1,
+          "unidade": "g",
+          "exibir": "0,1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_c",
+          "nome": "Vitamina C",
+          "valor": 53.7,
+          "unidade": "mg",
+          "exibir": "53,7 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_a",
+          "nome": "Vitamina A",
+          "valor": 0,
+          "unidade": "µg RAE",
+          "exibir": "menos de 1 µg RAE",
+          "fonte": "taco"
+        },
+        {
+          "chave": "potassio",
+          "nome": "Potássio",
+          "valor": 163,
+          "unidade": "mg",
+          "exibir": "163 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "magnesio",
+          "nome": "Magnésio",
+          "valor": 9,
+          "unidade": "mg",
+          "exibir": "9 mg",
+          "fonte": "taco"
+        }
+      ],
+      "destaque": "Quase 90% é água. Cada 100 g têm 53,7 mg de vitamina C.",
+      "dica": "Não amadurece depois de colhida. Compre já no ponto de comer.",
+      "fonte_dica": "embrapa"
+    },
+    {
+      "id": "banana",
+      "nome": "Banana",
+      "variedade": "Banana, prata, crua",
+      "porcao_base": "100 g",
+      "medida_caseira": {
+        "descricao": "1 unidade",
+        "gramas": 75,
+        "fonte": "ibge"
+      },
+      "nutrientes": [
+        {
+          "chave": "energia",
+          "nome": "Energia",
+          "valor": 98,
+          "unidade": "kcal",
+          "exibir": "98 kcal",
+          "fonte": "taco"
+        },
+        {
+          "chave": "carboidrato",
+          "nome": "Carboidrato",
+          "valor": 26,
+          "unidade": "g",
+          "exibir": "26 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "fibra",
+          "nome": "Fibra",
+          "valor": 2,
+          "unidade": "g",
+          "exibir": "2 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "proteina",
+          "nome": "Proteína",
+          "valor": 1.3,
+          "unidade": "g",
+          "exibir": "1,3 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "gordura",
+          "nome": "Gordura",
+          "valor": 0.1,
+          "unidade": "g",
+          "exibir": "0,1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_c",
+          "nome": "Vitamina C",
+          "valor": 21.6,
+          "unidade": "mg",
+          "exibir": "21,6 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_a",
+          "nome": "Vitamina A",
+          "valor": 16,
+          "unidade": "µg RAE",
+          "exibir": "16 µg RAE",
+          "fonte": "taco"
+        },
+        {
+          "chave": "potassio",
+          "nome": "Potássio",
+          "valor": 358,
+          "unidade": "mg",
+          "exibir": "358 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "magnesio",
+          "nome": "Magnésio",
+          "valor": 26,
+          "unidade": "mg",
+          "exibir": "26 mg",
+          "fonte": "taco"
+        }
+      ],
+      "destaque": "Entre estas quatro frutas, é a que tem mais potássio e mais fibra.",
+      "dica": "Amadurece em casa. Leve algumas maduras e outras mais verdes, para comer em dias diferentes.",
+      "fonte_dica": "embrapa"
+    },
+    {
+      "id": "melancia",
+      "nome": "Melancia",
+      "variedade": "Melancia, crua",
+      "porcao_base": "100 g",
+      "medida_caseira": {
+        "descricao": "1 fatia média",
+        "gramas": 200,
+        "fonte": "ibge"
+      },
+      "nutrientes": [
+        {
+          "chave": "energia",
+          "nome": "Energia",
+          "valor": 33,
+          "unidade": "kcal",
+          "exibir": "33 kcal",
+          "fonte": "taco"
+        },
+        {
+          "chave": "carboidrato",
+          "nome": "Carboidrato",
+          "valor": 8.1,
+          "unidade": "g",
+          "exibir": "8,1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "fibra",
+          "nome": "Fibra",
+          "valor": 0.1,
+          "unidade": "g",
+          "exibir": "0,1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "proteina",
+          "nome": "Proteína",
+          "valor": 0.9,
+          "unidade": "g",
+          "exibir": "0,9 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "gordura",
+          "nome": "Gordura",
+          "valor": null,
+          "unidade": "g",
+          "exibir": "traço",
+          "fonte": "taco",
+          "observacao": "Traço: quantidade muito pequena, confirmada na tabela."
+        },
+        {
+          "chave": "vitamina_c",
+          "nome": "Vitamina C",
+          "valor": 6.1,
+          "unidade": "mg",
+          "exibir": "6,1 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_a",
+          "nome": "Vitamina A",
+          "valor": 31,
+          "unidade": "µg RAE",
+          "exibir": "31 µg RAE",
+          "fonte": "taco"
+        },
+        {
+          "chave": "potassio",
+          "nome": "Potássio",
+          "valor": 104,
+          "unidade": "mg",
+          "exibir": "104 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "magnesio",
+          "nome": "Magnésio",
+          "valor": 10,
+          "unidade": "mg",
+          "exibir": "10 mg",
+          "fonte": "taco"
+        }
+      ],
+      "destaque": "Pouco mais de 90% é água. É a que tem menos calorias entre as quatro.",
+      "dica": "Não amadurece depois de colhida. Escolha uma que já esteja no ponto.",
+      "fonte_dica": "embrapa"
+    },
+    {
+      "id": "papaia",
+      "nome": "Mamão papaia",
+      "variedade": "Mamão, Papaia, cru",
+      "porcao_base": "100 g",
+      "medida_caseira": {
+        "descricao": "1/2 unidade média",
+        "gramas": 155,
+        "fonte": "ibge"
+      },
+      "nutrientes": [
+        {
+          "chave": "energia",
+          "nome": "Energia",
+          "valor": 40,
+          "unidade": "kcal",
+          "exibir": "40 kcal",
+          "fonte": "taco"
+        },
+        {
+          "chave": "carboidrato",
+          "nome": "Carboidrato",
+          "valor": 10.4,
+          "unidade": "g",
+          "exibir": "10,4 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "fibra",
+          "nome": "Fibra",
+          "valor": 1,
+          "unidade": "g",
+          "exibir": "1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "proteina",
+          "nome": "Proteína",
+          "valor": 0.5,
+          "unidade": "g",
+          "exibir": "0,5 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "gordura",
+          "nome": "Gordura",
+          "valor": 0.1,
+          "unidade": "g",
+          "exibir": "0,1 g",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_c",
+          "nome": "Vitamina C",
+          "valor": 82.2,
+          "unidade": "mg",
+          "exibir": "82,2 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "vitamina_a",
+          "nome": "Vitamina A",
+          "valor": 59,
+          "unidade": "µg RAE",
+          "exibir": "59 µg RAE",
+          "fonte": "taco"
+        },
+        {
+          "chave": "potassio",
+          "nome": "Potássio",
+          "valor": 126,
+          "unidade": "mg",
+          "exibir": "126 mg",
+          "fonte": "taco"
+        },
+        {
+          "chave": "magnesio",
+          "nome": "Magnésio",
+          "valor": 22,
+          "unidade": "mg",
+          "exibir": "22 mg",
+          "fonte": "taco"
+        }
+      ],
+      "destaque": "Entre estas quatro frutas, é a que tem mais vitamina C e mais vitamina A.",
+      "dica": "Amadurece em casa. Deixe longe das folhas: ele solta etileno, gás que as faz estragar antes.",
+      "fonte_dica": "embrapa"
+    }
+  ],
+  "aviso": "Valores médios por 100 g da parte comestível crua. Variam com a fruta e não substituem orientação individual."
+}

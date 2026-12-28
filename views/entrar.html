@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Entrar | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Acesse sua área do paciente para ver consultas e plano alimentar.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+  <script type="module" src="/js/publico/entrar.js"></script>
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main class="estreito" id="conteudo" tabindex="-1">
+    <h1>Entrar</h1>
+    <div id="contexto"></div>
+    <form id="form-entrar">
+      <div class="campo" data-campo="email">
+        <label for="email">E-mail</label>
+        <input class="controle" id="email" name="email" type="email" autocomplete="username" spellcheck="false" required>
+      </div>
+      <div class="campo" data-campo="senha">
+        <label for="senha">Senha</label>
+        <div class="com-botao">
+          <input class="controle" id="senha" name="senha" type="password" autocomplete="current-password" required>
+          <button class="botao botao-2 botao-icone" type="button" data-ver-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-ver"></use></svg></button>
+        </div>
+      </div>
+      <button class="botao botao-largo" type="submit">Entrar</button>
+    </form>
+    <form id="form-totp" hidden>
+      <div class="campo" data-campo="codigo">
+        <label for="codigo">Código do aplicativo</label>
+        <p class="ajuda" id="codigo-ajuda">Seis números do aplicativo autenticador, ou um código de recuperação.</p>
+        <input class="controle numeros" id="codigo" name="codigo" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="codigo-ajuda">
+      </div>
+      <button class="botao botao-largo" type="submit">Confirmar código</button>
+    </form>
+    <div id="outros-caminhos">
+      <p>Primeira vez aqui? <a href="/criar-conta">Criar conta</a></p>
+      <p class="secundario">Esqueceu a senha? <a href="/contato">Fale com o consultório</a>. Depois de conferir quem você é, a nutricionista envia um link para criar outra.</p>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Termos de uso | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Regras da conta, de remarcação e limites do atendimento.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Termos de uso</h1></div></header>
+    <div class="corpo conteudo">
+      <div class="texto linhas" data-config="texto_termos">{{texto_termos}}</div>
+      <div class="texto" data-config-sem="texto_termos">
+        <div class="alerta alerta-aviso"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-aviso"></use></svg><div><p>Modelo para revisão. A nutricionista ainda precisa revisar e aprovar este texto antes de publicar o site.</p></div></div>
+        <nav aria-label="Nesta página"><ul>
+          <li><a href="#conta">Sua conta</a></li><li><a href="#remarcar">Marcar, remarcar e cancelar</a></li><li><a href="#plano">Seu plano</a></li><li><a href="#limites">Limites do atendimento</a></li>
+        </ul></nav>
+        <h2 id="conta">Sua conta</h2>
+        <p>A conta é pessoal e para maiores de 18 anos. Use dados verdadeiros e não compartilhe sua senha. Se esquecer a senha, peça um link novo ao consultório.</p>
+        <h2 id="remarcar">Marcar, remarcar e cancelar</h2>
+        <p>Ao confirmar um horário, ele fica reservado para você. Pelo site, dá para remarcar ou cancelar até {{cancelamento_horas}} horas antes. Depois disso, fale com o consultório.</p>
+        <h2 id="plano">Seu plano</h2>
+        <p>O plano é feito para você, a partir da sua avaliação. Não use como orientação para outra pessoa. Cada plano tem um código que confirma a autoria em <a href="/verificar">Conferir documento</a>.</p>
+        <h2 id="limites">Limites do atendimento</h2>
+        <p>A consulta de nutrição não substitui atendimento médico, e resultados variam de pessoa para pessoa. Este site não é canal de emergência: ligue <a href="tel:192">192</a> (SAMU).</p>
+      </div>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

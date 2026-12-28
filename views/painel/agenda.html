@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Agenda | Painel</title>
+  <!-- incluir: parciais/cabeca-painel.html -->
+  <script type="module" src="/js/painel/agenda.js"></script>
+</head>
+<body class="painel">
+  <!-- incluir: parciais/navegacao-painel.html -->
+  <main class="painel-conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="alerta">O painel precisa de JavaScript.</p></noscript>
+    <div class="painel-topo">
+      <h1 id="titulo">Agenda</h1>
+      <button class="botao" type="button" id="marcar"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-calendario-mais"></use></svg>Marcar consulta</button>
+    </div>
+    <div class="agenda-barra">
+      <div class="acoes">
+        <button class="botao botao-3 botao-icone" type="button" id="antes" aria-label="Período anterior"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-esquerda"></use></svg></button>
+        <button class="botao botao-2" type="button" id="hoje">Hoje</button>
+        <button class="botao botao-3 botao-icone" type="button" id="depois" aria-label="Próximo período"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-direita"></use></svg></button>
+        <label class="so-leitor" for="ir-para">Ir para o dia</label>
+        <input class="controle" type="date" id="ir-para">
+      </div>
+      <fieldset class="ver">
+        <legend class="so-leitor">Ver por</legend>
+        <div class="abas-trilho">
+          <label><input type="radio" name="ver" value="dia">Dia</label>
+          <label><input type="radio" name="ver" value="semana">Semana</label>
+        </div>
+      </fieldset>
+    </div>
+    <div id="area"></div>
+  </main>
+</body>
+</html>

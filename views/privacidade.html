@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Privacidade | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Quais dados são guardados, para quê, por quanto tempo e como pedir acesso ou exclusão.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main id="conteudo" tabindex="-1">
+    <header class="faixa-titulo campo-verde"><div class="conteudo"><h1>Privacidade</h1><p>Versão {{versao_privacidade}}</p></div></header>
+    <div class="corpo conteudo">
+      <div class="texto linhas" data-config="texto_privacidade">{{texto_privacidade}}</div>
+      <div class="texto" data-config-sem="texto_privacidade">
+        <div class="alerta alerta-aviso"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-aviso"></use></svg><div><p>Modelo para revisão. A nutricionista ainda precisa revisar e aprovar este texto antes de publicar o site.</p></div></div>
+        <nav aria-label="Nesta página"><ul>
+          <li><a href="#quem">Quem cuida dos dados</a></li><li><a href="#quais">Quais dados e para quê</a></li><li><a href="#tempo">Por quanto tempo</a></li><li><a href="#direitos">Seus direitos</a></li><li><a href="#seguranca">Segurança e incidentes</a></li>
+        </ul></nav>
+        <h2 id="quem">Quem cuida dos dados</h2>
+        <p>A controladora é {{nome_profissional}}, nutricionista, CRN-{{crn_regiao}} {{crn_numero}}<span data-config="cpf_cnpj">, CPF ou CNPJ {{cpf_cnpj}}</span>.</p>
+        <p data-config="contato_privacidade">Contato para assuntos de privacidade: {{contato_privacidade}}.</p>
+        <h2 id="quais">Quais dados e para quê</h2>
+        <ul>
+          <li><strong>Cadastro:</strong> nome, e-mail, telefone e nascimento, para criar a conta e marcar consultas.</li>
+          <li><strong>Saúde:</strong> pré-consulta, medidas, exames, evolução e plano, para o atendimento nutricional. São dados sensíveis: você autoriza o uso ao enviar a pré-consulta, e a guarda do prontuário é obrigação profissional.</li>
+          <li><strong>Registros de acesso:</strong> quem abriu ou alterou dados de saúde e quando, para segurança.</li>
+          <li><strong>Comunicações opcionais:</strong> só se você marcar que aceita. Dá para mudar de ideia na página da conta.</li>
+        </ul>
+        <p>O site usa um cookie para manter você conectado e outro para reconhecer seu aparelho ao entrar. Não há cookie de anúncio nem ferramenta de rastreamento.</p>
+        <p>Seus dados não são vendidos nem usados em publicidade. Só são compartilhados com sua autorização ou por obrigação legal.</p>
+        <h2 id="tempo">Por quanto tempo</h2>
+        <p>O prontuário é guardado por 20 anos a partir do último registro, conforme a Resolução CFN 594/2017. O que depende só da sua autorização é apagado quando você pede.</p>
+        <h2 id="direitos">Seus direitos</h2>
+        <p>Você pode ver, corrigir e baixar seus dados, pedir cópia do prontuário, revogar autorizações e pedir exclusão. Tudo isso está em <a href="/minha-area/conta">Conta</a>, na área do paciente. Ao atender um pedido de exclusão, o acesso é encerrado e o prontuário fica guardado só pelo prazo exigido.</p>
+        <p>Se a resposta não resolver, você pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+        <h2 id="seguranca">Segurança e incidentes</h2>
+        <p>O acesso da nutricionista exige senha e um segundo código. Se acontecer um incidente com risco relevante, você e a ANPD serão avisados no prazo legal.</p>
+      </div>
+    </div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

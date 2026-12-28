@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Criar senha | {{nome_profissional}}, nutricionista</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Crie a senha da sua conta com o link enviado pelo consultório.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+  <script type="module" src="/js/publico/definir-senha.js"></script>
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main class="estreito" id="conteudo" tabindex="-1">
+    <h1>Crie sua senha</h1>
+    <form id="form-senha">
+      <div class="campo" data-campo="senha">
+        <label for="senha">Senha nova</label>
+        <p class="ajuda" id="senha-ajuda">Ao menos 12 caracteres. Uma frase curta funciona bem.</p>
+        <div class="com-botao">
+          <input class="controle" id="senha" name="senha" type="password" autocomplete="new-password" minlength="12" required aria-describedby="senha-ajuda">
+          <button class="botao botao-2 botao-icone" type="button" data-ver-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-ver"></use></svg></button>
+        </div>
+      </div>
+      <div class="campo" data-campo="aceite_privacidade" hidden>
+        <label class="opcao" for="aceite"><input id="aceite" name="aceite_privacidade" type="checkbox"><span>Li e aceito a <a href="/privacidade" target="_blank">política de privacidade</a></span></label>
+      </div>
+      <button class="botao botao-largo" type="submit">Salvar senha</button>
+    </form>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

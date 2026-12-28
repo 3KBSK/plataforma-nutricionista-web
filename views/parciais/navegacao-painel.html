@@ -1,0 +1,23 @@
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="lateral">
+    <!-- incluir: parciais/demo.html -->
+    <div class="lateral-topo">
+      <a class="marca-painel" href="/painel"><img src="/assets/marca.svg" alt="" width="32" height="32"><span translate="no">{{nome_profissional}}</span></a>
+      <button class="botao botao-3 menu-painel" type="button" data-menu aria-controls="menu-painel">
+        <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-menu"></use></svg>Menu
+      </button>
+    </div>
+    <nav class="nav-painel nasce" id="menu-painel" aria-label="Painel" data-nav>
+      <ul class="nav-lista">
+        <li><a href="/painel"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-calendario"></use></svg>Agenda</a></li>
+        <li><a href="/painel/pacientes" data-tambem="/painel/planos/"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-pacientes"></use></svg>Pacientes</a></li>
+        <li><a href="/painel/disponibilidade"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-relogio"></use></svg>Disponibilidade</a></li>
+        <li><a href="/painel/pedidos"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-escudo"></use></svg>Pedidos</a></li>
+        <li><a href="/painel/configuracao"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-ajustes"></use></svg>Configuração</a></li>
+      </ul>
+      <ul class="nav-lista nav-fim">
+        <li><a href="/"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-externo"></use></svg>Ver o site</a></li>
+        <li><button type="button" data-sair><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-sair"></use></svg>Sair</button></li>
+      </ul>
+    </nav>
+  </header>

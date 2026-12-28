@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Pacientes | Painel</title>
+  <!-- incluir: parciais/cabeca-painel.html -->
+  <script type="module" src="/js/painel/pacientes.js"></script>
+</head>
+<body class="painel">
+  <!-- incluir: parciais/navegacao-painel.html -->
+  <main class="painel-conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="alerta">O painel precisa de JavaScript.</p></noscript>
+    <div class="painel-topo">
+      <h1>Pacientes</h1>
+      <button class="botao" type="button" id="cadastrar"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-adicionar-paciente"></use></svg>Cadastrar paciente</button>
+    </div>
+    <search class="busca">
+      <label for="busca">Buscar por nome, e-mail ou telefone</label>
+      <input class="controle" id="busca" type="search" autocomplete="off" spellcheck="false">
+    </search>
+    <p class="metadado" role="status" id="total"></p>
+    <div id="area"></div>
+  </main>
+</body>
+</html>

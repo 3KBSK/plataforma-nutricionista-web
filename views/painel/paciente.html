@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Paciente | Painel</title>
+  <!-- incluir: parciais/cabeca-painel.html -->
+  <script type="module" src="/js/painel/paciente.js"></script>
+</head>
+<body class="painel">
+  <!-- incluir: parciais/navegacao-painel.html -->
+  <main class="painel-conteudo" id="conteudo" tabindex="-1">
+    <noscript><p class="alerta">O painel precisa de JavaScript.</p></noscript>
+    <p class="voltar"><a href="/painel/pacientes">Pacientes</a></p>
+    <div id="topo"></div>
+    <div id="abas" hidden>
+      <div class="abas-trilho abas-4" role="tablist" aria-label="Ficha do paciente">
+        <button type="button" role="tab" id="aba-consultas" data-aba="consultas" aria-controls="p-consultas">Consultas</button>
+        <button type="button" role="tab" id="aba-pre" data-aba="pre" aria-controls="p-pre">Pré-consulta</button>
+        <button type="button" role="tab" id="aba-planos" data-aba="planos" aria-controls="p-planos">Planos</button>
+        <button type="button" role="tab" id="aba-evolucao" data-aba="evolucao" aria-controls="p-evolucao">Evolução</button>
+      </div>
+      <div class="aba-painel" id="p-consultas" role="tabpanel" aria-labelledby="aba-consultas"></div>
+      <div class="aba-painel" id="p-pre" role="tabpanel" aria-labelledby="aba-pre"></div>
+      <div class="aba-painel" id="p-planos" role="tabpanel" aria-labelledby="aba-planos"></div>
+      <div class="aba-painel" id="p-evolucao" role="tabpanel" aria-labelledby="aba-evolucao"></div>
+    </div>
+  </main>
+</body>
+</html>

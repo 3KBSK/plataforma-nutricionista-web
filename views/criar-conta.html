@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Criar conta | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Crie sua conta para agendar a consulta e receber o plano alimentar.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+  <script type="module" src="/js/publico/criar-conta.js"></script>
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main class="estreito" id="conteudo" tabindex="-1">
+    <h1>Criar conta</h1>
+    <div id="contexto"></div>
+    <p>Já tem conta? <a href="/entrar" data-manter-volta>Entrar</a></p>
+    <form id="form-conta">
+      <div class="campo" data-campo="nome">
+        <label for="nome">Nome completo</label>
+        <input class="controle" id="nome" name="nome" autocomplete="name" maxlength="200" required>
+      </div>
+      <div class="campo" data-campo="nome_social">
+        <label for="nome_social">Nome social (opcional)</label>
+        <input class="controle" id="nome_social" name="nome_social" autocomplete="nickname" maxlength="200">
+      </div>
+      <div class="campo" data-campo="email">
+        <label for="email">E-mail</label>
+        <input class="controle" id="email" name="email" type="email" autocomplete="email" spellcheck="false" required>
+      </div>
+      <div class="campo" data-campo="telefone">
+        <label for="telefone">Telefone com DDD</label>
+        <input class="controle" id="telefone" name="telefone" type="tel" autocomplete="tel-national" required>
+      </div>
+      <div class="campo" data-campo="nascimento">
+        <label for="nascimento">Data de nascimento</label>
+        <p class="ajuda" id="nascimento-ajuda">O cadastro é para maiores de 18 anos.</p>
+        <input class="controle" id="nascimento" name="nascimento" type="date" min="1900-01-01" autocomplete="bday" required aria-describedby="nascimento-ajuda">
+      </div>
+      <div class="campo" data-campo="senha">
+        <label for="senha">Senha</label>
+        <p class="ajuda" id="senha-ajuda">Ao menos 12 caracteres. Uma frase curta funciona bem.</p>
+        <div class="com-botao">
+          <input class="controle" id="senha" name="senha" type="password" autocomplete="new-password" minlength="12" required aria-describedby="senha-ajuda">
+          <button class="botao botao-2 botao-icone" type="button" data-ver-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#i-ver"></use></svg></button>
+        </div>
+      </div>
+      <div class="campo" data-campo="aceite_privacidade">
+        <label class="opcao" for="aceite"><input id="aceite" name="aceite_privacidade" type="checkbox" required data-falta="Para criar a conta, leia e aceite a política de privacidade."><span>Li e aceito a <a href="/privacidade" target="_blank">política de privacidade</a></span></label>
+      </div>
+      <div class="campo" data-campo="aceita_comunicacoes">
+        <label class="opcao" for="comunicacoes"><input id="comunicacoes" name="aceita_comunicacoes" type="checkbox"><span>Quero receber avisos e novidades do consultório (opcional)</span></label>
+      </div>
+      <button class="botao botao-largo" type="submit">Criar conta</button>
+    </form>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>

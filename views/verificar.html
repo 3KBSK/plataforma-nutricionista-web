@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Conferir documento | {{nome_profissional}}, nutricionista</title>
+  <meta name="description" content="Digite o código do plano alimentar para confirmar a autoria.">
+  <meta name="theme-color" content="#175c3d">
+  <!-- incluir: parciais/cabeca-publica.html -->
+  <script type="module" src="/js/publico/verificar.js"></script>
+</head>
+<body class="publico">
+  <!-- incluir: parciais/cabecalho.html -->
+  <main class="estreito" id="conteudo" tabindex="-1">
+    <h1>Conferir documento</h1>
+    <p>O código fica no fim do plano alimentar, impresso ou na tela.</p>
+    <form id="form-verificar">
+      <div class="campo" data-campo="codigo">
+        <label for="codigo">Código do documento</label>
+        <p class="ajuda" id="codigo-ajuda">São 16 letras e números. Com ou sem traço.</p>
+        <input class="controle numeros" id="codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="codigo-ajuda">
+      </div>
+      <button class="botao botao-largo" type="submit">Conferir</button>
+    </form>
+    <div id="resultado" role="status"></div>
+  </main>
+  <!-- incluir: parciais/rodape.html -->
+</body>
+</html>
