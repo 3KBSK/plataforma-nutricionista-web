@@ -117,6 +117,6 @@ HTML5, CSS3 e JavaScript, sem frameworks no front-end. Node.js 24, Express 5 e S
 
 ## Créditos e licenças
 
-Desenvolvido por Erik Garcia ([@3KBSK](https://github.com/3KBSK)), com apoio de IA (Claude Code).
+Desenvolvido por Erik Garcia ([@3KBSK](https://github.com/3KBSK))
 
 As fontes usam a licença SIL OFL 1.1 ([Londrina Solid](public/assets/fonts/OFL-LondrinaSolid.txt) e [Asap](public/assets/fonts/OFL-Asap.txt)). A foto da salada é de Acabashi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), modificada, e aparece também no print acima. As demais fontes e licenças estão em [docs/referencias.md](docs/referencias.md).
