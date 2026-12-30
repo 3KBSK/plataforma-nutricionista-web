@@ -1,0 +1,92 @@
+/* Base: reset, texto, foco, larguras e blocos opcionais da configuração. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--e-6); }
+html:has(.topo) { scroll-padding-top: calc(var(--h-topo) + var(--e-6)); }
+body {
+  margin: 0; min-height: 100svh; display: flex; flex-direction: column;
+  background: var(--fundo); color: var(--texto);
+  font: var(--peso-normal) var(--t-16)/var(--lh-texto) var(--fonte-texto);
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--acao) 14%, transparent);
+}
+main { flex: 1; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+ul[class], ol[class] { list-style: none; }
+h1, h2, h3, h4 { font-weight: var(--peso-forte); line-height: var(--lh-titulo); text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: var(--t-20); }
+h3 { font-size: var(--t-18); }
+p, li, dd { overflow-wrap: break-word; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, label, summary { touch-action: manipulation; }
+a { color: var(--acao); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--acao-hover); text-decoration-thickness: 2px; }
+summary { cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid transparent; box-shadow: var(--foco); border-radius: var(--r-1); }
+main:focus, [tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+.conteudo { width: min(100% - 2 * var(--margem-pagina), var(--largura-site)); margin-inline: auto; }
+.texto { max-width: var(--largura-texto); }
+.linhas { white-space: pre-line; }
+.metadado { font-size: var(--t-14); line-height: var(--lh-ui); color: var(--texto-3); }
+.secundario { color: var(--texto-2); }
+.numeros { font-variant-numeric: tabular-nums; }
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.pular {
+  position: absolute; left: var(--e-4); top: 0; z-index: var(--z-aviso); padding: var(--e-3) var(--e-4);
+  background: var(--texto); color: var(--texto-inverso); border-radius: 0 0 var(--r-2) var(--r-2); transform: translateY(-110%);
+}
+.pular:focus { transform: none; color: var(--texto-inverso); }
+
+.faixa-demo {
+  padding: var(--e-2) var(--margem-pagina); background: var(--texto); color: var(--texto-inverso);
+  font-size: var(--t-14); line-height: var(--lh-ui); text-align: center;
+}
+
+.icone { width: 20px; height: 20px; flex: none; color: inherit; }
+.utensilio { width: 56px; height: 56px; flex: none; color: var(--texto); fill: var(--areia); }
+.utensilio-vazio { fill: none; }
+
+/* Dado que a dona ainda não informou: o servidor lista as chaves vazias em <html>. */
+[data-config-vazias~="captcha_chave"] [data-config~="captcha_chave"],
+[data-config-vazias~="whatsapp"] [data-config~="whatsapp"],
+[data-config-vazias~="telefone"] [data-config~="telefone"],
+[data-config-vazias~="email_contato"] [data-config~="email_contato"],
+[data-config-vazias~="contato_privacidade"] [data-config~="contato_privacidade"],
+[data-config-vazias~="endereco"] [data-config~="endereco"],
+[data-config-vazias~="bairro"] [data-config~="bairro"],
+[data-config-vazias~="cidade"] [data-config~="cidade"],
+[data-config-vazias~="uf"] [data-config~="uf"],
+[data-config-vazias~="cep"] [data-config~="cep"],
+[data-config-vazias~="link_mapa"] [data-config~="link_mapa"],
+[data-config-vazias~="horario_atendimento"] [data-config~="horario_atendimento"],
+[data-config-vazias~="instagram"] [data-config~="instagram"],
+[data-config-vazias~="foto_perfil"] [data-config~="foto_perfil"],
+[data-config-vazias~="biografia"] [data-config~="biografia"],
+[data-config-vazias~="formacao"] [data-config~="formacao"],
+[data-config-vazias~="especialidade_registrada"] [data-config~="especialidade_registrada"],
+[data-config-vazias~="teleconsulta_ativa"] [data-config~="teleconsulta_ativa"],
+[data-config-vazias~="cadastro_enutricionista"] [data-config~="cadastro_enutricionista"],
+[data-config-vazias~="convenios"] [data-config~="convenios"],
+[data-config-vazias~="prazo_plano_dias"] [data-config~="prazo_plano_dias"],
+[data-config-vazias~="exibir_valores"] [data-config~="exibir_valores"],
+[data-config-vazias~="preco_basico"] [data-config~="preco_basico"],
+[data-config-vazias~="preco_intermediario"] [data-config~="preco_intermediario"],
+[data-config-vazias~="preco_avancado"] [data-config~="preco_avancado"],
+[data-config-vazias~="taxa_cancelamento"] [data-config~="taxa_cancelamento"],
+[data-config-vazias~="prazo_plano"] [data-config~="prazo_plano"],
+[data-config-vazias~="cpf_cnpj"] [data-config~="cpf_cnpj"],
+[data-config-vazias~="texto_privacidade"] [data-config~="texto_privacidade"],
+[data-config-vazias~="texto_termos"] [data-config~="texto_termos"],
+[data-config-vazias~="modo_demo"] [data-config~="modo_demo"] { display: none !important; }
+
+/* O contrário: aparece só enquanto a chave está vazia. */
+html:not([data-config-vazias~="exibir_valores"]) [data-config-sem="exibir_valores"],
+html:not([data-config-vazias~="texto_privacidade"]) [data-config-sem="texto_privacidade"],
+html:not([data-config-vazias~="texto_termos"]) [data-config-sem="texto_termos"] { display: none !important; }

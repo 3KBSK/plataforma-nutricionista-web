@@ -1,0 +1,182 @@
+/* Tokens do site: cores, letras e medidas. Trocar a identidade visual é trocar este arquivo. Importar antes de qualquer outro CSS. */
+
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost-latin-wght.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Neutros: papel, linho e cacau */
+  --neutro-0: #ffffff;
+  --neutro-50: #faf8f5;
+  --neutro-100: #f0eae2;
+  --neutro-200: #ddd2c5;
+  --neutro-300: #cdbdab;
+  --neutro-500: #8a7667;
+  --neutro-600: #6e5f54;
+  --neutro-700: #685a50;
+  --neutro-900: #3a2e27;
+
+  /* Primaria: terra. Clique e ligacao */
+  --terra: #6f5442;
+  --terra-escuro: #58412f;
+  --terra-claro: #f0eae2;
+
+  /* Areia: onde voce esta. Argila: contorno do que esta escolhido */
+  --areia: #e3d7c8;
+  --areia-claro: #f0eae2;
+  --argila: #b39278;
+  --argila-forte: #a07f65;
+  --oliva: #7f8164;
+
+  /* Agua: so o horario escolhido */
+  --agua: #c3e0e8;
+  --agua-borda: #8fbfcd;
+
+  /* Horario ocupado */
+  --ocupado: #e9e7e4;
+  --ocupado-borda: #dcd9d5;
+  --ocupado-texto: #67625e;
+
+  /* Superficies */
+  --fundo: var(--neutro-50);
+  --superficie-rodape: var(--areia);
+
+  /* Semanticas: texto sobre o fundo do par. Sucesso e oliva escuro, sempre com icone e palavra */
+  --sucesso: #565a3a;
+  --sucesso-fundo: #edefe0;
+  --aviso: #744a00;
+  --aviso-fundo: #fcefcf;
+  --erro: #b3202c;
+  --erro-fundo: #fce8e8;
+  --info: #58412f;
+  --info-fundo: #f0eae2;
+
+  /* Tipografia */
+  --fonte-cartaz: "Jost", system-ui, sans-serif;
+  --fonte-texto: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-30: 1.875rem;
+  --t-cartaz-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  --t-cartaz-2: clamp(2.35rem, 1.6rem + 3vw, 3.7rem);
+
+  --lh-cartaz: 1.15;
+  --lh-titulo: 1.2;
+  --lh-ui: 1.35;
+  --lh-texto: 1.6;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+
+  /* Espaco: base 4px */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.25rem;
+  --e-6: 1.5rem;
+  --e-8: 2rem;
+  --e-10: 2.5rem;
+  --e-12: 3rem;
+  --e-16: 4rem;
+  --e-20: 5rem;
+  --e-24: 6rem;
+  --e-32: 8rem;
+
+  --margem-pagina: clamp(1.25rem, 4vw, 4rem);
+  --secao: clamp(3.5rem, 8vw, 6.5rem);
+  --largura-site: 70rem;
+  --largura-painel: 90rem;
+  --largura-texto: 38rem;
+  --lateral-painel: 15rem;
+
+  /* Raios */
+  --r-1: 4px;
+  --r-2: 12px;  /* campo, horario */
+  --r-3: 20px;  /* folha, painel, dialogo */
+  --r-total: 999px; /* botao e cartao do menu */
+
+  /* Alturas */
+  --h-controle: 2.75rem;    /* 44 */
+  --h-controle-g: 3.25rem;  /* 52 */
+  --h-controle-p: 2.25rem;  /* 36, so no painel com ponteiro fino */
+  --h-topo: 4.75rem;
+
+  /* Elevacao: so para o que flutua */
+  --sombra-flutua: 0 8px 28px rgb(58 46 39 / 0.16);
+
+  /* Movimento */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --rapido: 140ms;
+  --medio: 220ms;
+  --aba: 380ms;
+
+  --z-topo: 10;
+  --z-dialogo: 100;
+  --z-aviso: 200;
+}
+
+/* Contexto claro: vale na pagina e volta a valer dentro de folha e dialogo */
+:root,
+.folha,
+.dialogo {
+  --superficie: var(--neutro-0);
+  --superficie-2: var(--neutro-100);
+  --linha: var(--neutro-200);        /* divisoria decorativa */
+  --borda-campo: var(--neutro-500);  /* contorno de controle, 3:1 ou mais */
+  --borda-suave: var(--neutro-300); /* horario e dia: a area toda e clicavel */
+  --texto: var(--neutro-900);
+  --texto-2: var(--neutro-700);
+  --texto-3: var(--neutro-600);      /* so metadado */
+  --texto-inverso: var(--neutro-0);
+  --texto-inverso-2: var(--neutro-300);
+  --acao: var(--terra);
+  --acao-hover: var(--terra-escuro);
+  --acao-fundo: var(--terra-claro);
+  --selecao: var(--areia);
+  --selecao-fundo: var(--areia-claro);
+  --selecao-texto: var(--neutro-900);
+  --foco: 0 0 0 2px var(--neutro-0), 0 0 0 5px var(--neutro-900);
+  --foco-escuro: 0 0 0 2px var(--neutro-900), 0 0 0 5px var(--argila);
+}
+
+.folha,
+.dialogo {
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rapido: 1ms;
+    --medio: 1ms;
+    --aba: 1ms;
+  }
+}
+
+@media print {
+  :root {
+    --fundo: #ffffff;
+    --superficie-2: #ffffff;
+    --selecao-fundo: #ffffff;
+  }
+}
