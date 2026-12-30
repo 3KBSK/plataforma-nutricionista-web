@@ -23,6 +23,7 @@ test('versão do GitHub Pages: em dia com o site, sem link quebrado e sem endere
   const demo = path.join(pasta, 'demo');
   for (const nome of arquivos(demo).filter((n) => n.endsWith('.html'))) {
     const html = readFileSync(path.join(demo, nome), 'utf8');
+    assert.ok(!/R\$\s*\d/.test(html), `${nome}: preço só pode aparecer a partir de 23/01/2027`);
     for (const [, alvo] of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
       if (/^(#|https?:|mailto:|tel:)/.test(alvo)) continue;
       assert.ok(!alvo.startsWith('/'), `${nome}: ${alvo} sai da pasta do site`);

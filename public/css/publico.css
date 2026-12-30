@@ -74,16 +74,14 @@ html:not(.js) .navegacao a[aria-current] { background: var(--selecao); border-ra
 .plano { display: flex; flex-direction: column; padding: 30px 28px; background: var(--superficie); border: 2px solid var(--argila-forte); border-radius: var(--r-3); }
 .publico .corpo .plano h2 { margin: 0; font-size: 1.5rem; font-weight: 400; }
 .plano .preco { margin-top: var(--e-3); font: 300 2.35rem/1.1 var(--fonte-cartaz); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.plano .itens { list-style: none; padding: 0; margin: var(--e-5) 0 var(--e-6); }
+.plano .itens { flex: 1 0 auto; list-style: none; padding: 0; margin: var(--e-5) 0 var(--e-6); }
 .plano li { position: relative; padding: 9px 0 9px 26px; font-size: var(--t-16); line-height: 1.5; }
 .plano li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 11px; height: 6px; border: solid var(--oliva); border-width: 0 0 1.6px 1.6px; transform: rotate(-45deg); }
-.plano dl { margin: auto 0 var(--e-6); padding: 14px var(--e-4); background: var(--superficie-2); border-radius: var(--r-2); font-size: .96rem; }
+.plano dl { margin: 0 0 var(--e-6); padding: 14px var(--e-4); background: var(--superficie-2); border-radius: var(--r-2); font-size: .96rem; }
 .plano dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--e-3); }
 .plano dl > div + div { margin-top: 6px; }
 .plano dt { color: var(--texto-2); }
 .plano dd { font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; }
-.plano > .botao { margin-top: auto; }
-.plano > dl + .botao { margin-top: 0; }
 @media (min-width: 960px) { .planos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 959px) { .planos { max-width: 520px; } }
 

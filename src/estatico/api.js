@@ -34,5 +34,5 @@ window.fetch = async (endereco, opcoes) => {
   const { pathname, searchParams } = new URL(endereco, location.origin);
   if (pathname === '/api/auth/eu') return responder({ usuario: null });
   if (pathname === '/api/horarios') return responder(horarios(searchParams));
-  return responder({ erro: { codigo: 'demonstracao', mensagem: 'Esta é só uma demonstração das páginas: contas, reservas e consulta de documentos funcionam no site instalado. Nada do que você digitou foi enviado.' } }, 503);
+  return responder({ erro: { codigo: 'demonstracao', mensagem: 'Este site está em preparação: contas, reservas e consulta de documentos ainda não funcionam aqui. Nada do que você digitou foi enviado.' } }, 503);
 };

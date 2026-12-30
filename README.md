@@ -2,7 +2,7 @@
 
 Site para nutricionistas com agendamento online, área do paciente e painel de atendimento. O visitante vê os horários livres antes de criar a conta, marca a consulta e depois acompanha o plano alimentar pelo próprio site.
 
-Veja as páginas em https://3kbsk.github.io/plataforma-nutricionista-web/. É uma versão estática com dados fictícios: criar conta e reservar só funcionam no site instalado.
+Veja as páginas em https://3kbsk.github.io/plataforma-nutricionista-web/. É uma versão estática, em preparação: os horários são exemplos, e criar conta e reservar só funcionam no site instalado.
 
 ![Página de agendamento, com o tipo de consulta, a faixa de dias e os horários livres e ocupados](docs/imagens/tela-inicial.png)
 
@@ -70,7 +70,7 @@ npm run demo:abrir
 
 Abra http://localhost:3000. O comando `npm run demo` cria os dados fictícios e mostra os acessos no terminal. Para rodar os testes, use `npm test`.
 
-A pasta `demo/` é a versão do GitHub Pages. Depois de mudar uma página, um estilo ou um script público, recrie com `npm run demo:github`.
+A pasta `demo/` é a versão do GitHub Pages, com os dados de `src/estatico/consultorio.json`. Depois de mudar uma página, um estilo ou um script público, recrie com `npm run demo:github`.
 
 <br>
 

@@ -1,5 +1,6 @@
 // npm run demo:github: recria demo/, a versão estática das páginas públicas que o GitHub Pages mostra.
-// Usa só os dados fictícios do seed-demo; nunca lê data/.
+// O que aparece do consultório está em consultorio.json, nesta pasta: é tudo público. Nunca lê data/.
+// Sem preços até 23/01/2027, quando o conselho passa a permitir (VALORES_LIBERADOS_EM).
 import { randomBytes } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -28,7 +29,8 @@ function ajustarPagina(html, nome, base = '') {
     .replace(/\b(href|src)="(\/[^"]*)"/g, (_, atributo, caminho) => `${atributo}="${destino(caminho, base)}"`)
     .replace(/(<nav\b[\s\S]*?<\/nav>)/, (nav) => nav.replace(`href="${base}${nome}"`, `href="${base}${nome}" aria-current="page"`))
     .replace(/(<script type="module")/, `<script type="module" src="${base}js/estatico/api.js"></script>\n  $1`)
-    .replace('deste site são fictícios.', 'deste site são fictícios. Criar conta e reservar só funcionam no site instalado.');
+    .replace(/CRN-0(&nbsp;| )(?=a confirmar)/g, 'CRN$1')
+    .replace(/Demonstração: [^<]*/, 'Site em preparação: os horários são exemplos. Criar conta e reservar ainda não funcionam aqui.');
 }
 
 const ajustarCss = (css) => css.replaceAll('url("/', 'url("../');
@@ -41,7 +43,7 @@ export async function gerar(saida) {
   const db = abrirBanco(':memory:');
   let servidor;
   try {
-    await popularDemo(db);
+    await popularDemo(db, new Date(), JSON.parse(readFileSync(new URL('./consultorio.json', import.meta.url), 'utf8')));
     // Em produção, dado que falta some da página em vez de aparecer como [marcador].
     servidor = criarApp({ db, producao: true, origem: 'https://exemplo.invalid', chaveSegredos: randomBytes(32).toString('hex'), log() {} }).listen(0, '127.0.0.1');
     await new Promise((pronto, falha) => { servidor.once('listening', pronto); servidor.once('error', falha); });
